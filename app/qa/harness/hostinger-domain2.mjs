@@ -1,0 +1,28 @@
+import { createRequire } from 'module';
+import path from 'path';
+const require = createRequire('D:/QA/hay-pdf (3)/qa/harness/');
+const { chromium } = require('playwright');
+const OUT = 'D:/QA/Documents/Hosting_Guide_Shots';
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--disable-blink-features=AutomationControlled'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, locale: 'en-IN', timezoneId: 'Asia/Kolkata' });
+await ctx.addInitScript(() => { try { Object.defineProperty(navigator, 'webdriver', { get: () => false }); } catch {} });
+const page = await ctx.newPage();
+page.setDefaultTimeout(60000);
+const dismiss = async () => { for (const t of [/Accept all/i, /Accept cookies/i, /^Accept$/i]) await page.locator('button', { hasText: t }).first().click({ timeout: 2500 }).catch(() => {}); await page.waitForTimeout(400); };
+
+await page.goto('https://www.hostinger.com/in/domain-name-search', { waitUntil: 'domcontentloaded', timeout: 70000 });
+await page.waitForTimeout(6000);
+await dismiss();
+await page.mouse.click(718, 170);
+await page.waitForTimeout(600);
+await page.keyboard.type('haypdf.com', { delay: 60 });
+await page.waitForTimeout(600);
+await page.keyboard.press('Enter');
+await page.waitForTimeout(9000);
+await dismiss();
+console.log('url:', page.url());
+const txt = await page.evaluate(() => document.body.innerText || '');
+console.log('haypdf visible:', /haypdf/i.test(txt), '| available?', /available/i.test(txt));
+await page.screenshot({ path: path.join(OUT, '03-domain-search.png') });
+console.log('shot 03-domain-search.png');
+await browser.close();

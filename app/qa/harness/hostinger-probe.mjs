@@ -1,0 +1,13 @@
+import { createRequire } from 'module';
+const require = createRequire('D:/QA/hay-pdf (3)/qa/harness/');
+const { chromium } = require('playwright');
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, locale: 'en-IN' });
+const page = await ctx.newPage();
+await page.goto('https://www.hostinger.com/in/domain-name-search', { waitUntil: 'domcontentloaded', timeout: 70000 });
+await page.waitForTimeout(4000);
+const inputs = await page.$$eval('input', els => els.map(e => ({ ph: e.placeholder, type: e.type, name: e.name, id: e.id, vis: !!(e.offsetWidth||e.offsetHeight) })));
+console.log('INPUTS', JSON.stringify(inputs, null, 0));
+const btns = await page.$$eval('button', els => els.map(e => (e.innerText||'').trim()).filter(Boolean).slice(0, 40));
+console.log('BUTTONS', JSON.stringify(btns));
+await browser.close();

@@ -1,0 +1,12 @@
+{
+  "name": "hay-pdf-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Isolated QA harness for HAY PDF audit",
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.56.0"
+  }
+}
