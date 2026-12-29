@@ -1,0 +1,52 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 289 >>
+stream
+BT /F1 12 Tf 56 770 Td (Section 3: Repetition block) Tj ET
+BT /F1 12 Tf 56 752 Td (Line A repeated content for duplicate page detection.) Tj ET
+BT /F1 12 Tf 56 734 Td (Line A repeated content for duplicate page detection.) Tj ET
+BT /F1 12 Tf 56 716 Td (End of document. Page 3 of 3.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 443 >>
+stream
+BT /F1 12 Tf 56 770 Td (Personal and sensitive data sample \(for Privacy Radar\)) Tj ET
+BT /F1 12 Tf 56 752 Td (Contact: priya.nair@example-corp.org) Tj ET
+BT /F1 12 Tf 56 734 Td (Phone: +1 \(415\) 555-0194) Tj ET
+BT /F1 12 Tf 56 716 Td (IBAN: DE89370400440532013000) Tj ET
+BT /F1 12 Tf 56 698 Td (Date of birth: 14/03/1989) Tj ET
+BT /F1 12 Tf 56 680 Td (Aadhaar-like ID: 4821 9930 7712) Tj ET
+BT /F1 12 Tf 56 662 Td (Passport: M1234567) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000587 00000 n 
+0000000713 00000 n 
+0000001207 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1277
+%%EOF

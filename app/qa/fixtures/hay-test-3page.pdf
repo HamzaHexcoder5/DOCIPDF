@@ -1,0 +1,69 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 517 >>
+stream
+BT /F1 12 Tf 56 770 Td (HAY PDF Quality Assurance Test Document) Tj ET
+BT /F1 12 Tf 56 752 Td (Prepared for functional, layout and redaction testing.) Tj ET
+BT /F1 12 Tf 56 734 Td (This sample intentionally contains mixed content.) Tj ET
+BT /F1 12 Tf 56 716 Td (Section 1: Introduction) Tj ET
+BT /F1 12 Tf 56 698 Td (The quick brown fox jumps over the lazy dog 0123456789.) Tj ET
+BT /F1 12 Tf 56 680 Td (Section 2: Financial summary) Tj ET
+BT /F1 12 Tf 56 662 Td (Invoice total: 1420.00 EUR due within 30 days.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 443 >>
+stream
+BT /F1 12 Tf 56 770 Td (Personal and sensitive data sample \(for Privacy Radar\)) Tj ET
+BT /F1 12 Tf 56 752 Td (Contact: priya.nair@example-corp.org) Tj ET
+BT /F1 12 Tf 56 734 Td (Phone: +1 \(415\) 555-0194) Tj ET
+BT /F1 12 Tf 56 716 Td (IBAN: DE89370400440532013000) Tj ET
+BT /F1 12 Tf 56 698 Td (Date of birth: 14/03/1989) Tj ET
+BT /F1 12 Tf 56 680 Td (Aadhaar-like ID: 4821 9930 7712) Tj ET
+BT /F1 12 Tf 56 662 Td (Passport: M1234567) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 289 >>
+stream
+BT /F1 12 Tf 56 770 Td (Section 3: Repetition block) Tj ET
+BT /F1 12 Tf 56 752 Td (Line A repeated content for duplicate page detection.) Tj ET
+BT /F1 12 Tf 56 734 Td (Line A repeated content for duplicate page detection.) Tj ET
+BT /F1 12 Tf 56 716 Td (End of document. Page 3 of 3.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000000821 00000 n 
+0000000947 00000 n 
+0000001441 00000 n 
+0000001567 00000 n 
+0000001907 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+1977
+%%EOF
