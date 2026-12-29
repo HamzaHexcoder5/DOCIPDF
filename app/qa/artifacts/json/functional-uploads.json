@@ -1,0 +1,79 @@
+[
+ {
+  "test": "upload-wrong-type",
+  "alert": null
+ },
+ {
+  "test": "upload-empty-file",
+  "alert": "\"empty.pdf\" is empty (0 bytes)."
+ },
+ {
+  "test": "upload-oversize-51mb",
+  "alert": "\"huge-51mb.pdf\" (51.00 MB) exceeds the 50 MB limit."
+ },
+ {
+  "test": "wrong-type-run-rotate",
+  "txtAcceptedIntoList": 1,
+  "alert": "Failed to parse PDF document (line:2 col:0 offset=38): No PDF header found",
+  "ready": 0
+ },
+ {
+  "test": "upload-corrupt-pdf",
+  "alert": "Invalid PDF structure.",
+  "fileListed": 1,
+  "bodySnippet": "les up to 50 MB. Processed cleanly with automatic temporary memory cleanup.Choose FileTry Sample PDFSelected File(s) (1)corrupt.pdf2.1 KBRun Rotate PDF pagesInvalid PDF structure.Every Document. Perfectly Prepared.Global AI-powered PDF tools, Docu"
+ },
+ {
+  "test": "merge-single-file",
+  "alert": null
+ },
+ {
+  "test": "compare-single-file",
+  "alert": "Please upload 2 PDF files (Original and Revised) to compare."
+ },
+ {
+  "test": "split-invalid-range",
+  "alert": null,
+  "ready": 1
+ },
+ {
+  "test": "extract-out-of-range",
+  "alert": "Select at least one valid page to extract.",
+  "ready": 0,
+  "summary": null
+ },
+ {
+  "test": "redact-pdf",
+  "ready": 1,
+  "summary": "Permanently redacted 2 match(es) across page(s) 2 and stripped metadata.",
+  "alert": null
+ },
+ {
+  "test": "redact-downloads",
+  "downloads": [
+   {
+    "name": "hay-test-3page_redacted.pdf",
+    "path": "D:\\QA\\hay-pdf (3)\\qa\\artifacts\\downloads\\edge-hay-test-3page_redacted.pdf"
+   }
+  ]
+ },
+ {
+  "test": "text-to-pdf-empty",
+  "ready": 1,
+  "alert": null
+ },
+ {
+  "test": "png-to-pdf-tiny",
+  "ready": 1,
+  "alert": null
+ },
+ {
+  "test": "unsupported-tool",
+  "hasNotice": 0,
+  "buttons": [
+   "All PDF Tools",
+   "Request Priority Access",
+   "Browse Working Tools"
+  ]
+ }
+]

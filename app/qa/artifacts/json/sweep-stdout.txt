@@ -1,0 +1,10 @@
+merge-pdf: processed
+split-pdf: processed
+extract-pages: processed
+delete-pages: processed
+reorder-pages: processed
+duplicate-pages: processed
+rotate-pages: processed
+crop-pages: processed
+add-page-numbers: processed
+add-headers-footers: processed

@@ -1,0 +1,82 @@
+[
+ {
+  "case": "rescue-chunks",
+  "chunk": [
+   "https://hay-pdf.ai.studio/assets/DocumentRescuePage-BthT7i5Q.js"
+  ]
+ },
+ {
+  "case": "placeholder",
+  "ph": null
+ },
+ {
+  "case": "reviews-desktop",
+  "cards": [
+   {
+    "w": 705,
+    "h": 169,
+    "t": "27/11/2026Good onethe exp"
+   },
+   {
+    "w": 705,
+    "h": 169,
+    "t": "27/11/2026Super dupper ex"
+   },
+   {
+    "w": 705,
+    "h": 192,
+    "t": "27/11/2026very useful too"
+   },
+   {
+    "w": 705,
+    "h": 250,
+    "t": "27/11/2026A good pdf tool"
+   }
+  ],
+  "scroller": null,
+  "arrows": []
+ },
+ {
+  "case": "reviews-mobile",
+  "cards": [],
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "case": "mobile-menu",
+  "navs": [
+   {
+    "h": 0,
+    "w": 0,
+    "links": 9
+   }
+  ],
+  "bodyOverflow": "visible"
+ },
+ {
+  "case": "mobile-menu-close",
+  "page": "?page=home",
+  "openMenus": 0
+ },
+ {
+  "case": "pricing-band-mobile",
+  "clip": {
+   "x": 16,
+   "y": 124,
+   "w": 343,
+   "h": 194,
+   "clipped": []
+  }
+ },
+ {
+  "case": "contact-320",
+  "sw": 367,
+  "iw": 320,
+  "input": {
+   "x": 41,
+   "y": 1335,
+   "w": 326,
+   "h": 20
+  }
+ }
+]

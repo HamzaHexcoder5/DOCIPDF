@@ -1,0 +1,141 @@
+[
+ {
+  "test": "crop--5",
+  "boxes": {
+   "media": {
+    "x": 0,
+    "y": 0,
+    "width": 612,
+    "height": 792
+   },
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "width": 612,
+    "height": 792
+   }
+  }
+ },
+ {
+  "test": "crop-999",
+  "boxes": {
+   "media": {
+    "x": 0,
+    "y": 0,
+    "width": 612,
+    "height": 792
+   },
+   "crop": {
+    "x": 204,
+    "y": 204,
+    "width": 204,
+    "height": 384
+   }
+  }
+ },
+ {
+  "test": "reviews-dual",
+  "rv": {
+   "inline": null,
+   "toast": null
+  }
+ },
+ {
+  "test": "review-attrs",
+  "attrs": [
+   {
+    "tag": "INPUT",
+    "id": "",
+    "type": "text",
+    "max": -1,
+    "min": -1,
+    "required": false,
+    "opts": null
+   },
+   {
+    "tag": "INPUT",
+    "id": "review-display-name",
+    "type": "text",
+    "max": 80,
+    "min": -1,
+    "required": true,
+    "opts": null
+   },
+   {
+    "tag": "INPUT",
+    "id": "review-email",
+    "type": "email",
+    "max": 200,
+    "min": -1,
+    "required": true,
+    "opts": null
+   },
+   {
+    "tag": "INPUT",
+    "id": "review-title",
+    "type": "text",
+    "max": 120,
+    "min": 2,
+    "required": true,
+    "opts": null
+   },
+   {
+    "tag": "SELECT",
+    "id": "review-tool",
+    "type": "select-one",
+    "required": false,
+    "opts": 87
+   },
+   {
+    "tag": "TEXTAREA",
+    "id": "review-comment",
+    "type": "textarea",
+    "max": 1500,
+    "min": 5,
+    "required": true,
+    "opts": null
+   },
+   {
+    "tag": "INPUT",
+    "id": "",
+    "type": "checkbox",
+    "max": -1,
+    "min": -1,
+    "required": false,
+    "opts": null
+   }
+  ]
+ },
+ {
+  "test": "hr-attrs",
+  "hattrs": [
+   {
+    "tag": "INPUT",
+    "id": "",
+    "type": "file",
+    "max": -1,
+    "min": -1,
+    "required": false,
+    "opts": null
+   },
+   {
+    "tag": "TEXTAREA",
+    "id": "human-review-instructions",
+    "type": "textarea",
+    "max": 3000,
+    "min": 5,
+    "required": true,
+    "opts": null
+   },
+   {
+    "tag": "INPUT",
+    "id": "",
+    "type": "checkbox",
+    "max": -1,
+    "min": -1,
+    "required": false,
+    "opts": null
+   }
+  ]
+ }
+]

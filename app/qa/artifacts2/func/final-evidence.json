@@ -1,0 +1,46 @@
+[
+ {
+  "test": "guest-limit",
+  "uses": "5",
+  "runEnabled": true,
+  "banner": 0
+ },
+ {
+  "test": "split-abc",
+  "ready": true,
+  "download": true
+ },
+ {
+  "test": "empty-text",
+  "ready": true
+ },
+ {
+  "test": "reviews-double",
+  "inline": false,
+  "toast": false
+ },
+ {
+  "test": "auth-cancel",
+  "popup": true,
+  "url": "page=login"
+ },
+ {
+  "test": "metadata",
+  "claim": "Removed title, author, subject, creator, producer, and keyword metadata.Download clean_clean_metadata.pdfPage 1Every Document. Perfec"
+ },
+ {
+  "test": "titles",
+  "titles": {
+   "home": "HAY PDF – Every Document. Perfectly Prepared.",
+   "about": "HAY PDF – Every Document. Perfectly Prepared.",
+   "faq": "HAY PDF – Every Document. Perfectly Prepared.",
+   "privacy": "HAY PDF – Every Document. Perfectly Prepared.",
+   "terms": "HAY PDF – Every Document. Perfectly Prepared.",
+   "refunds": "HAY PDF – Every Document. Perfectly Prepared.",
+   "security": "HAY PDF – Every Document. Perfectly Prepared.",
+   "blog": "HAY PDF – Every Document. Perfectly Prepared.",
+   "reviews": "Customer Reviews | HAY PDF",
+   "contact": "Contact & Custom PDF Requirements | HAY PDF"
+  }
+ }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "test": "reviews",
+  "consent": [
+   {
+    "id": "",
+    "checked": true,
+    "required": false
+   }
+  ],
+  "starButtons": 5,
+  "invalidSubmit": {
+   "valid": false,
+   "invalid": [
+    {
+     "id": "review-email",
+     "name": "",
+     "type": "email",
+     "msg": "Please include an '@' in the email address. 'bad-email' is missing an '@'."
+    }
+   ]
+  },
+  "valid": {
+   "inline": 1,
+   "toast": "Thank you! Your review was submitted for moderation.Dismiss",
+   "alert": null,
+   "stillOnForm": "",
+   "posts": [
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "headers=X-Goog-Api-Client%3Agl-js%2F%20fire%2F13.4.0%0D%0AContent-Type%3Atext%2Fplain%0D%0AX-Firebase-GMPID%3A1%3A119910269092%3Aweb%3A2a871fce269ea52d22e631%0D%0Ax-goog-api-key%3AAIzaSyAh-GOT1CfN4eEUKWVMx1KE61BC4FicLpo%0D%0A&count=1&ofs=0&req0___data__=%7B%22database%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%22%7D"
+    },
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "count=1&ofs=1&req0___data__=%7B%22streamToken%22%3A%22GRBoQgKB9LW1%22%2C%22writes%22%3A%5B%7B%22update%22%3A%7B%22name%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%2Fdocuments%2Freviews%2Frev_1796040643757_w1g7q%22%2C%22fields%22%3A%7B%22id%22%3A%7B%22stringValue%22%3A%22rev_1796040643757_w1g7q%22%7D%2C%22displayName%22%3A%7B%22stringValue%22%3A%22QA%20Audit%22%7D%2C%22rating%22%3A%7B%22integerValue%22%3A%222%22%7D%2C%22title%22%3A%7B%22stringValue%22%3A%22QA%20AUDIT%20TEST%20-%20ignore%22%7D%2C%22comment%22%3A%7B%22stringValue%22%3A%22Automated%20audit%20demonstration.%22%7D%2C%22toolName%22%3A%7B%22stringValue%22%3A%22%22%7D%2C%22public"
+    },
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "count=1&ofs=2&req0___data__=%7B%22streamToken%22%3A%22EAEZEGhCAoH0tbU%3D%22%2C%22writes%22%3A%5B%7B%22update%22%3A%7B%22name%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%2Fdocuments%2Freview_contacts%2Frev_1796040643757_w1g7q%22%2C%22fields%22%3A%7B%22reviewId%22%3A%7B%22stringValue%22%3A%22rev_1796040643757_w1g7q%22%7D%2C%22email%22%3A%7B%22stringValue%22%3A%22qa.audit.test%40example.com%22%7D%7D%7D%2C%22updateTransforms%22%3A%5B%7B%22fieldPath%22%3A%22createdAt%22%2C%22setToServerValue%22%3A%22REQUEST_TIME%22%7D%5D%7D%5D%7D"
+    }
+   ]
+  },
+  "duplicate": {
+   "toast": null,
+   "inline": 1
+  },
+  "sortOptions": [
+   "Newest",
+   "Highest Rating",
+   "Lowest Rating"
+  ],
+  "titlesHighest": [
+   "Super dupper experience",
+   "very useful tool",
+   "A good pdf tool i have never seen",
+   "Good one"
+  ]
+ },
+ {
+  "test": "contact",
+  "dropdowns": [
+   {
+    "id": "contact-category",
+    "options": 8,
+    "first": "Custom PDF requirement",
+    "last": "General question"
+   },
+   {
+    "id": "contact-tool",
+    "options": 87,
+    "first": "General / Not tool-specific",
+    "last": "Generate PDF reports"
+   },
+   {
+    "id": "contact-priority",
+    "options": 4,
+    "first": "Low",
+    "last": "Urgent"
+   },
+   {
+    "id": "footer-currency",
+    "options": 2,
+    "first": "INR",
+    "last": "USD"
+   }
+  ],
+  "nameLen": 120,
+  "subjLen": 200,
+  "whitespaceSubmit": {
+   "confirmation": 0,
+   "alert": null,
+   "toast": null,
+   "posts": [
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "headers=X-Goog-Api-Client%3Agl-js%2F%20fire%2F13.4.0%0D%0AContent-Type%3Atext%2Fplain%0D%0AX-Firebase-GMPID%3A1%3A119910269092%3Aweb%3A2a871fce269ea52d22e631%0D%0Ax-goog-api-key%3AAIzaSyAh-GOT1CfN4eEUKWVMx1KE61BC4FicLpo%0D%0A&count=1&ofs=0&req0___data__=%7B%22database%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%22%7D"
+    },
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "count=1&ofs=1&req0___data__=%7B%22streamToken%22%3A%22GRBoQgKB9LW1%22%2C%22writes%22%3A%5B%7B%22update%22%3A%7B%22name%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%2Fdocuments%2Fcustomer_requests%2FREQ-MX389CDN-CPP%22%2C%22fields%22%3A%7B%22requestId%22%3A%7B%22stringValue%22%3A%22REQ-MX389CDN-CPP%22%7D%2C%22userId%22%3A%7B%22stringValue%22%3A%22%22%7D%2C%22customerName%22%3A%7B%22stringValue%22%3A%22%22%7D%2C%22customerEmail%22%3A%7B%22stringValue%22%3A%22qa.audit.test%40example.com%22%7D%2C%22country%22%3A%7B%22stringValue%22%3A%22India%22%7D%2C%22category%22%3A%7B%22stringValue%22%3A%22Custom%20PDF%20requirement%22%7D%2C%22subject%22%3"
+    },
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": ""
+    }
+   ]
+  },
+  "emailNoTld": {
+   "confirmation": 1,
+   "alert": null,
+   "posts": [
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "headers=X-Goog-Api-Client%3Agl-js%2F%20fire%2F13.4.0%0D%0AContent-Type%3Atext%2Fplain%0D%0AX-Firebase-GMPID%3A1%3A119910269092%3Aweb%3A2a871fce269ea52d22e631%0D%0Ax-goog-api-key%3AAIzaSyAh-GOT1CfN4eEUKWVMx1KE61BC4FicLpo%0D%0A&count=1&ofs=0&req0___data__=%7B%22database%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%22%7D"
+    },
+    {
+     "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "body": "count=1&ofs=1&req0___data__=%7B%22streamToken%22%3A%22GRBoQgKB9LW1%22%2C%22writes%22%3A%5B%7B%22update%22%3A%7B%22name%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%2Fdocuments%2Fcustomer_requests%2FREQ-MX38ABE3-UNW%22%2C%22fields%22%3A%7B%22requestId%22%3A%7B%22stringValue%22%3A%22REQ-MX38ABE3-UNW%22%7D%2C%22userId%22%3A%7B%22stringValue%22%3A%22%22%7D%2C%22customerName%22%3A%7B%22stringValue%22%3A%22QA%20Audit%22%7D%2C%22customerEmail%22%3A%7B%22stringValue%22%3A%22a%40b%22%7D%2C%22country%22%3A%7B%22stringValue%22%3A%22India%22%7D%2C%22category%22%3A%7B%22stringValue%22%3A%22Custom%20PDF%20requirement%22%7D%2C%22subject%22%3A%7B%22strin"
+    },
+    {
+     "url": "https://hay-pdf.ai.studio/api/customer-requests/submit",
+     "body": "{\"requestId\":\"REQ-MX38ABE3-UNW\",\"customerName\":\"QA Audit\",\"customerEmail\":\"a@b\",\"country\":\"India\",\"category\":\"Custom PDF requirement\",\"subject\":\"QA email test\",\"requirement\":\"Email without TLD test.\",\"relatedTool\":\"General\",\"priority\":\"Normal\",\"attachmentName\":\"None\",\"submittedAt\":\"2026-11-30T12:12:23.979Z\"}"
+    }
+   ]
+  },
+  "dropdownPayload": [
+   {
+    "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+    "body": "count=1&ofs=2&req0___data__=%7B%22streamToken%22%3A%22EAEZEGhCAoH0tbU%3D%22%2C%22writes%22%3A%5B%7B%22update%22%3A%7B%22name%22%3A%22projects%2Fplated-pivot-27cdj%2Fdatabases%2Fai-studio-bffe546d-efeb-4b66-adcf-06bf741006bb%2Fdocuments%2Fcustomer_requests%2FREQ-MX38AV06-UGA%22%2C%22fields%22%3A%7B%22requestId%22%3A%7B%22stringValue%22%3A%22REQ-MX38AV06-UGA%22%7D%2C%22userId%22%3A%7B%22stringValue%22%3A%22%22%7D%2C%22customerName%22%3A%7B%22stringValue%22%3A%22QA%20Dropdown%22%7D%2C%22customerEmail%22%3A%7B%22stringValue%22%3A%22qa.audit.test%40example.com%22%7D%2C%22country%22%3A%7B%22stringValue%22%3A%22India%22%7D%2C%22category%22%3A%7B%22stringValue%22%3A%22General%20question%22%7D%2C%22s"
+   },
+   {
+    "url": "https://hay-pdf.ai.studio/api/customer-requests/submit",
+    "body": "{\"requestId\":\"REQ-MX38AV06-UGA\",\"customerName\":\"QA Dropdown\",\"customerEmail\":\"qa.audit.test@example.com\",\"country\":\"India\",\"category\":\"General question\",\"subject\":\"QA dropdown payload\",\"requirement\":\"Checking selected values reach the request payload.\",\"relatedTool\":\"Split PDF\",\"priority\":\"Urgent\",\"attachmentName\":\"None\",\"submittedAt\":\"2026-11-30T12:12:49.398Z\"}"
+   }
+  ]
+ },
+ {
+  "test": "human-review",
+  "selects": [
+   {
+    "id": "footer-currency",
+    "options": [
+     "USD",
+     "INR",
+     "EUR",
+     "GBP",
+     "CAD",
+     "AUD"
+    ],
+    "count": 15
+   }
+  ],
+  "buttons": [
+   "Sign In with Google First",
+   "Choose File",
+   "Try Sample PDF",
+   "Confirm & Submit Human Review Order"
+  ],
+  "submitGuest": {
+   "toast": null,
+   "alert": null,
+   "popup": false,
+   "body": "Sign InGet StartedSpecialist VerificationHuman Document Review ServiceSubmit complex formatting, legal layout, or critical PDF "
+  }
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "test": "consent",
+  "before": true,
+  "afterUncheck": false,
+  "toast": "Thank you! Your review was submitted for moderation.Dismiss",
+  "inline": 1,
+  "wrote": [
+   "count=1&ofs=1&req0___data__=%7B%22database%22%3A%22projects%2Fplated-pivot-27cdj",
+   "\"publicConsent\":{\"booleanValue\":false}"
+  ]
+ },
+ {
+  "test": "crop-boxes",
+  "boxes": {
+   "media": {
+    "x": 0,
+    "y": 0,
+    "width": 612,
+    "height": 792
+   },
+   "crop": {
+    "x": 24,
+    "y": 24,
+    "width": 564,
+    "height": 744
+   }
+  },
+  "summary": "Cropped 24pt margin from all pages.Download hay-test-1pag"
+ }
+]

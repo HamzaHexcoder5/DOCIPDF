@@ -1,0 +1,666 @@
+[
+ {
+  "id": "merge-pdf",
+  "name": "Merge PDF",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": true,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "split-pdf",
+  "name": "Split PDF",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-pages",
+  "name": "Extract PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "delete-pages",
+  "name": "Delete PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "reorder-pages",
+  "name": "Reorder PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "duplicate-pages",
+  "name": "Duplicate PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "rotate-pages",
+  "name": "Rotate PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "crop-pages",
+  "name": "Crop PDF pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-page-numbers",
+  "name": "Add page numbers",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-headers-footers",
+  "name": "Add headers and footers",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "reverse-pages",
+  "name": "Reverse page order",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "remove-blank-pages",
+  "name": "Remove blank pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-selected-pages",
+  "name": "Extract selected pages",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "pdf-to-word",
+  "name": "PDF to Word",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "word-to-pdf",
+  "name": "Word to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+ },
+ {
+  "id": "pdf-to-excel",
+  "name": "PDF to Excel",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "excel-to-pdf",
+  "name": "Excel to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": ".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+ },
+ {
+  "id": "pdf-to-powerpoint",
+  "name": "PDF to PowerPoint",
+  "category": "Convert PDF",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "powerpoint-to-pdf",
+  "name": "PowerPoint to PDF",
+  "category": "Convert PDF",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": ".pptx"
+ },
+ {
+  "id": "pdf-to-jpg",
+  "name": "PDF to JPG",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "pdf-to-png",
+  "name": "PDF to PNG",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "jpg-to-pdf",
+  "name": "JPG to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": true,
+  "acceptMime": "image/jpeg,image/jpg"
+ },
+ {
+  "id": "png-to-pdf",
+  "name": "PNG to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": true,
+  "acceptMime": "image/png"
+ },
+ {
+  "id": "html-to-pdf",
+  "name": "HTML to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": ".html,.htm,text/html"
+ },
+ {
+  "id": "text-to-pdf",
+  "name": "Text to PDF",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": ".txt,text/plain"
+ },
+ {
+  "id": "pdf-to-text",
+  "name": "PDF to text",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "pdf-to-image",
+  "name": "PDF to image",
+  "category": "Convert PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compress-pdf",
+  "name": "Compress PDF",
+  "category": "Compress PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compress-low",
+  "name": "Low compression",
+  "category": "Compress PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compress-recommended",
+  "name": "Recommended compression",
+  "category": "Compress PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compress-high",
+  "name": "High compression",
+  "category": "Compress PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compress-custom",
+  "name": "Custom compression",
+  "category": "Compress PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-text",
+  "name": "Add text",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "edit-text",
+  "name": "Edit supported text",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-images",
+  "name": "Add images",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-shapes",
+  "name": "Add shapes",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "highlight-text",
+  "name": "Highlight text",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "underline-text",
+  "name": "Underline text",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-comments",
+  "name": "Add comments",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-annotations",
+  "name": "Add annotations",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-watermarks",
+  "name": "Add watermarks",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-digital-signatures",
+  "name": "Add digital signatures",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "fill-pdf-forms",
+  "name": "Fill PDF forms",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-checkboxes",
+  "name": "Add checkboxes",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-links",
+  "name": "Add links",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-drawing-tools",
+  "name": "Add drawing tools",
+  "category": "Edit PDF",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "protect-pdf",
+  "name": "Protect PDF with password",
+  "category": "PDF Security",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "remove-password",
+  "name": "Remove password",
+  "category": "PDF Security",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-permissions",
+  "name": "Add permissions",
+  "category": "PDF Security",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "remove-restrictions",
+  "name": "Remove supported restrictions",
+  "category": "PDF Security",
+  "supported": false,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "redact-pdf",
+  "name": "Permanently redact selected information",
+  "category": "PDF Security",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "flatten-forms",
+  "name": "Flatten PDF forms",
+  "category": "PDF Security",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "remove-metadata",
+  "name": "Remove metadata",
+  "category": "PDF Security",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "inspect-permissions",
+  "name": "Inspect document permissions",
+  "category": "PDF Security",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "ocr-scanned-pdf",
+  "name": "OCR scanned PDF",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "searchable-pdf",
+  "name": "Convert scanned PDF to searchable PDF",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-text",
+  "name": "Extract text from PDF",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "scanned-pdf-to-word",
+  "name": "Convert scanned PDF to Word",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-text-images",
+  "name": "Extract text from images",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "image/png,image/jpeg,image/webp"
+ },
+ {
+  "id": "multilingual-ocr",
+  "name": "Multilingual OCR",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf,image/png,image/jpeg"
+ },
+ {
+  "id": "review-uncertain-ocr",
+  "name": "Review uncertain OCR results",
+  "category": "OCR and Text Extraction",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf,image/png,image/jpeg"
+ },
+ {
+  "id": "detect-damaged",
+  "name": "Detect damaged PDFs",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "check-missing-fonts",
+  "name": "Check missing fonts",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "detect-blank-pages",
+  "name": "Detect blank pages",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "detect-duplicate-pages",
+  "name": "Detect duplicate pages",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "detect-orientation",
+  "name": "Detect incorrect page orientation",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "detect-unusual-dimensions",
+  "name": "Detect unusual page dimensions",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "check-text-quality",
+  "name": "Check text extraction quality",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "check-image-quality",
+  "name": "Check image quality",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "broken-structure",
+  "name": "Identify broken document structure",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "compare-pdfs",
+  "name": "Compare two PDF versions",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": true,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "visual-layout-diff",
+  "name": "Detect visual layout differences",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": true,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "quality-report",
+  "name": "Generate a PDF quality report",
+  "category": "PDF Quality and Comparison",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "metadata-viewer",
+  "name": "PDF metadata viewer",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "page-counter",
+  "name": "PDF page counter",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "size-checker",
+  "name": "PDF size checker",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "info-viewer",
+  "name": "PDF information viewer",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "pdf-to-grayscale",
+  "name": "PDF to grayscale",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "add-bookmarks",
+  "name": "Add PDF bookmarks",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "remove-bookmarks",
+  "name": "Remove supported PDF bookmarks",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-images",
+  "name": "Extract images from PDF",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "extract-tables",
+  "name": "Extract tables from PDF",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ },
+ {
+  "id": "generate-reports",
+  "name": "Generate PDF reports",
+  "category": "Additional PDF Utilities",
+  "supported": true,
+  "acceptsMultiple": false,
+  "acceptMime": "application/pdf"
+ }
+]

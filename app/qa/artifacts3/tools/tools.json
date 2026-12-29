@@ -1,0 +1,252 @@
+[
+ {
+  "test": "split \"1-2;3-3\"",
+  "state": "ready",
+  "files": 2
+ },
+ {
+  "test": "split \"1,2\"",
+  "state": "ready",
+  "files": 1
+ },
+ {
+  "test": "split \"1 - 2\"",
+  "state": "ready",
+  "files": 1
+ },
+ {
+  "test": "split \"1-1\"",
+  "state": "ready",
+  "files": 1
+ },
+ {
+  "test": "split \"-1\"",
+  "state": "ready",
+  "files": 1
+ },
+ {
+  "test": "split \"1-\"",
+  "state": "ready",
+  "files": 0
+ },
+ {
+  "test": "split \"1--2\"",
+  "state": "ready",
+  "files": 0
+ },
+ {
+  "test": "split \"2;1\"",
+  "state": "ready",
+  "files": 2
+ },
+ {
+  "test": "split \"1-3;2-2\"",
+  "state": "ready",
+  "files": 2
+ },
+ {
+  "test": "split \"0-1\"",
+  "state": "ready",
+  "files": 1
+ },
+ {
+  "test": "split \"3-3;1-1\"",
+  "state": "ready",
+  "files": 2
+ },
+ {
+  "test": "extract \"1,3\"",
+  "state": "ready"
+ },
+ {
+  "test": "extract \"3-1\"",
+  "state": "alert",
+  "alert": "Select at least one valid page to extract."
+ },
+ {
+  "test": "extract \"-1\"",
+  "state": "ready"
+ },
+ {
+  "test": "extract \"1-\"",
+  "state": "alert",
+  "alert": "Select at least one valid page to extract."
+ },
+ {
+  "test": "extract \"99\"",
+  "state": "alert",
+  "alert": "Select at least one valid page to extract."
+ },
+ {
+  "test": "extract \" 2 \"",
+  "state": "ready"
+ },
+ {
+  "test": "extract \"1;2\"",
+  "state": "alert",
+  "alert": "Select at least one valid page to extract."
+ },
+ {
+  "test": "crop -5",
+  "inputValue": "-5",
+  "state": "ready",
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 612,
+   "height": 792
+  }
+ },
+ {
+  "test": "crop 0",
+  "inputValue": "0",
+  "state": "ready",
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 612,
+   "height": 792
+  }
+ },
+ {
+  "test": "crop 999",
+  "inputValue": "999",
+  "state": "ready",
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 612,
+   "height": 792
+  }
+ },
+ {
+  "test": "compress-custom-25",
+  "sliderInfo": {
+   "min": "25",
+   "max": "92",
+   "value": "65"
+  },
+  "state": "ready",
+  "summary": "Original: 2.2 KB → Compressed: 2.0 KB (8.6% smaller). Optimised PDF object streams and stripped redundant metadata without degrad"
+ },
+ {
+  "test": "headers-empty",
+  "state": "ready"
+ },
+ {
+  "test": "headers-long",
+  "state": "ready"
+ },
+ {
+  "test": "redact \"\"",
+  "state": "alert",
+  "alert": "Enter at least one sensitive term to permanently redact, or use Privacy Radar for automati",
+  "ready": 0
+ },
+ {
+  "test": "redact \",,,\"",
+  "state": "alert",
+  "alert": "Enter at least one sensitive term to permanently redact, or use Privacy Radar for automati",
+  "ready": 0
+ },
+ {
+  "test": "redact \"   \"",
+  "state": "alert",
+  "alert": "Enter at least one sensitive term to permanently redact, or use Privacy Radar for automati",
+  "ready": 0
+ },
+ {
+  "test": "redact \"priya\"",
+  "state": "ready",
+  "ready": 1
+ },
+ {
+  "test": "redact \"example\"",
+  "state": "ready",
+  "ready": 1
+ },
+ {
+  "test": "redact \"priya.nair@example-corp.org\"",
+  "state": "ready",
+  "ready": 1
+ },
+ {
+  "test": "ocr-options",
+  "options": [
+   "Auto-detect",
+   "English",
+   "Spanish / French / German",
+   "Hindi / Devanagari",
+   "Arabic",
+   "Japanese / Chinese"
+  ]
+ },
+ {
+  "test": "add-text-outofrange",
+  "state": "alert",
+  "alert": "Add at least one edit action to the canvas list before exporting."
+ },
+ {
+  "test": "add-text-empty-queue",
+  "queued": 1,
+  "state": "ready"
+ },
+ {
+  "test": "delete-all",
+  "thumbs": 3,
+  "state": "alert",
+  "alert": "Cannot delete all pages from a PDF."
+ },
+ {
+  "test": "merge-6",
+  "state": "ready",
+  "pages": 6
+ },
+ {
+  "test": "tools-search",
+  "searchRes": [
+   {
+    "q": "",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 10334
+   },
+   {
+    "q": "merge",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 1119
+   },
+   {
+    "q": "MERGE",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 1119
+   },
+   {
+    "q": "   ",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 10334
+   },
+   {
+    "q": "<script>alert(1)</sc",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 1113
+   },
+   {
+    "q": "🔥",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 1113
+   },
+   {
+    "q": "xxxxxxxxxxxxxxxxxxxx",
+    "before": 0,
+    "after": 0,
+    "bodyLen": 1113
+   }
+  ]
+ }
+]

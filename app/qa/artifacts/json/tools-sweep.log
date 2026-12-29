@@ -1,0 +1,10 @@
+merge-pdf: processed | ready=1 | err= | console=0 net=0 | 23212ms
+split-pdf: processed | ready=1 | err= | console=0 net=0 | 20626ms
+extract-pages: processed | ready=1 | err= | console=0 net=0 | 21614ms
+delete-pages: processed | ready=1 | err= | console=0 net=0 | 20467ms
+reorder-pages: processed | ready=1 | err= | console=0 net=0 | 17145ms
+duplicate-pages: processed | ready=1 | err= | console=0 net=0 | 17209ms
+rotate-pages: processed | ready=1 | err= | console=0 net=0 | 18149ms
+crop-pages: processed | ready=1 | err= | console=0 net=0 | 16069ms
+add-page-numbers: processed | ready=1 | err= | console=0 net=0 | 20054ms
+add-headers-footers: processed | ready=1 | err= | console=0 net=0 | 15190ms

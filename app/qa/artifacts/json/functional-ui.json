@@ -1,0 +1,209 @@
+{
+ "res": [
+  {
+   "test": "tools-directory",
+   "cards": 0,
+   "categories": [
+    "OCR",
+    "OCR",
+    "Organise PDF",
+    "Convert PDF",
+    "Compress PDF",
+    "Edit PDF",
+    "PDF Security",
+    "OCR",
+    "PDF Quality",
+    "Organise PDF"
+   ],
+   "searchPresent": 1
+  },
+  {
+   "test": "tools-search",
+   "results": 1
+  },
+  {
+   "test": "footer-links",
+   "linkResults": [
+    {
+     "target": "about",
+     "url": "page=about",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "faq",
+     "url": "page=faq",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "privacy",
+     "url": "page=privacy",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "terms",
+     "url": "page=terms",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "refunds",
+     "url": "page=refunds",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "security",
+     "url": "page=security",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "blog",
+     "url": "page=blog",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "how-it-works",
+     "url": "page=how-it-works",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    },
+    {
+     "target": "reviews",
+     "url": "page=reviews",
+     "title": "Customer Reviews | HAY PDF"
+    },
+    {
+     "target": "contact",
+     "url": "page=contact",
+     "title": "Contact & Custom PDF Requirements | HAY PDF"
+    },
+    {
+     "target": "pricing",
+     "url": "page=pricing",
+     "title": "Pricing & International Currencies | HAY PDF"
+    },
+    {
+     "target": "document-dna",
+     "url": "page=document-dna",
+     "title": "Document DNA – Intelligent Repair Passport | HAY P"
+    },
+    {
+     "target": "privacy-radar",
+     "url": "page=privacy-radar",
+     "title": "Privacy Radar – Secure PDF Redaction | HAY PDF"
+    },
+    {
+     "target": "layout-memory",
+     "url": "page=layout-memory",
+     "title": "Layout Memory – PDF Consistency Checker | HAY PDF"
+    },
+    {
+     "target": "human-review",
+     "url": "page=human-review",
+     "title": "HAY PDF – Every Document. Perfectly Prepared."
+    }
+   ]
+  },
+  {
+   "test": "mobile-menu",
+   "open": 1,
+   "links": [
+    "Home",
+    "All PDF Tools",
+    "Document Rescue",
+    "Document DNA",
+    "Pricing",
+    "How It Works",
+    "Reviews",
+    "FAQ",
+    "Platform"
+   ]
+  },
+  {
+   "test": "language-options",
+   "count": 0
+  },
+  {
+   "test": "language-list",
+   "opts": []
+  },
+  {
+   "test": "arabic-rtl",
+   "dir": null,
+   "bodyStart": "\n    HomeAll PDF ToolsDocument RescueDocument DNAPricingHow It WorksReviewsFAQPlatformSign InGet StartedHomeAll PDF Tool",
+   "overflow": {
+    "sw": 360,
+    "iw": 375
+   }
+  },
+  {
+   "test": "currency",
+   "pricesInr": [
+    "₹899",
+    "₹2,388",
+    "₹1,489",
+    "₹74",
+    "₹899",
+    "₹05"
+   ],
+   "pricesUsd": [
+    "₹899",
+    "₹2,388",
+    "₹1,489",
+    "₹74",
+    "₹899",
+    "₹0",
+    "$0",
+    "₹99"
+   ]
+  },
+  {
+   "test": "checkout-guest",
+   "toast": null,
+   "alert": null,
+   "dialog": "Verify & Confirm CheckoutPlease review your server-validated checkout amount. Credits or subscriptions activate only after payment verification.Pay as You GoOne-time payment · No recurring subscriptionGrants +10 document-processing creditsCheckout Total: ₹99 INREstimated in USD: $1.07Please sign in with your verified Google account so credits or Business validity are tied safely to your profile.CancelSign In to Confirm",
+   "url": "https://hay-pdf.ai.studio/?page=pricing"
+  },
+  {
+   "test": "dropzone-buttons",
+   "buttons": [
+    "All PDF Tools",
+    "Choose Files",
+    "Try Sample PDF",
+    "Run Merge PDF"
+   ]
+  },
+  {
+   "test": "edit-queue",
+   "queued": 1
+  },
+  {
+   "test": "edit-add-text",
+   "ready": 1,
+   "alert": null
+  },
+  {
+   "test": "split-invalid-range",
+   "ready": 1,
+   "alert": null,
+   "summary": "Split PDFSplit a PDF by page ranges or extract each page into separate PDF documents."
+  },
+  {
+   "test": "split-zip-contents",
+   "files": []
+  },
+  {
+   "test": "merge-single",
+   "ready": 0,
+   "alert": "Please select at least 2 PDF files to merge."
+  },
+  {
+   "test": "invalid-tool-id",
+   "h1": "Merge PDF",
+   "url": "https://hay-pdf.ai.studio/?page=tool-workspace&tool=does-not-exist"
+  }
+ ],
+ "downloads": [
+  {
+   "name": "hay-test-3page_split.zip",
+   "path": "D:\\QA\\hay-pdf (3)\\qa\\artifacts\\downloads\\ui-hay-test-3page_split.zip"
+  }
+ ]
+}

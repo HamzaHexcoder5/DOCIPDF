@@ -1,0 +1,59 @@
+[
+ {
+  "test": "cta-style",
+  "bg": "rgb(255, 90, 10)",
+  "color": "rgb(255, 255, 255)",
+  "fs": "16px",
+  "fw": "600",
+  "h": 52
+ },
+ {
+  "test": "footer-targets",
+  "footerMetrics": [
+   {
+    "t": "All PDF Tools",
+    "w": 82,
+    "h": 20
+   },
+   {
+    "t": "Document Rescue",
+    "w": 119,
+    "h": 20
+   },
+   {
+    "t": "Document DNA",
+    "w": 100,
+    "h": 20
+   },
+   {
+    "t": "Privacy Radar",
+    "w": 88,
+    "h": 20
+   },
+   {
+    "t": "Layout Memory",
+    "w": 101,
+    "h": 20
+   },
+   {
+    "t": "Human Review Service",
+    "w": 146,
+    "h": 20
+   },
+   {
+    "t": "About HAY PDF",
+    "w": 99,
+    "h": 20
+   },
+   {
+    "t": "How It Works",
+    "w": 84,
+    "h": 20
+   }
+  ]
+ },
+ {
+  "test": "contact-320",
+  "sw": 367
+ }
+]

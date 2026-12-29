@@ -1,0 +1,101 @@
+[
+ {
+  "label": "merge",
+  "route": "/merge-pdf",
+  "runText": "Run Merge PDF",
+  "outcome": "download-ready",
+  "downloadName": "DociPDF_Merged.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Organise PDF 4 document credits remaining Pricing → Merge PDF Combine multiple PDF documents into a single clean file in your chosen order. Drop 2 or more files here, or browse Supported: PDF · Max 5"
+ },
+ {
+  "label": "compress",
+  "route": "/compress-recommended",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-3page_compressed.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Compress PDF 4 document credits remaining Pricing → Recommended compression Balanced size reduction and readability for everyday sharing and email. Drop your file here, or browse Supported: PDF · Max"
+ },
+ {
+  "label": "pdf2word",
+  "route": "/pdf-to-word",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-3page.docx",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → PDF to Word Convert PDF text and structure into an editable Word (.docx) document. Drop your file here, or browse Supported: PDF · Max 50 MB Upload"
+ },
+ {
+  "label": "pdf2xlsx",
+  "route": "/pdf-to-excel",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-3page.xlsx",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → PDF to Excel Extract structured text rows and tables into an Excel (.xlsx) spreadsheet. Drop your file here, or browse Supported: PDF · Max 50 MB U"
+ },
+ {
+  "label": "split",
+  "route": "/split-pdf",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-3page_split.zip",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Organise PDF 4 document credits remaining Pricing → Split PDF Split a PDF by page ranges or extract each page into separate PDF documents. Drop your file here, or browse Supported: PDF · Max 50 MB U"
+ },
+ {
+  "label": "ocr",
+  "route": "/ocr-pdf",
+  "runText": "Processing...",
+  "outcome": "timeout",
+  "downloadName": null,
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools OCR and Text Extraction 5 document credits remaining Pricing → OCR scanned PDF Recognize text from scanned or image-based PDF pages with uncertainty review. Drop your file here, or browse Supported: "
+ },
+ {
+  "label": "rotate",
+  "route": "/rotate-pdf",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-1page_rotated.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Organise PDF 4 document credits remaining Pricing → Rotate PDF pages Fix sideways or upside-down pages by rotating 90, 180, or 270 degrees. Drop your file here, or browse Supported: PDF · Max 50 MB "
+ },
+ {
+  "label": "pdf2jpg",
+  "route": "/pdf-to-jpg",
+  "runText": "Processing...",
+  "outcome": "download-ready",
+  "downloadName": "hay-test-1page_images.zip",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → PDF to JPG Render every PDF page as a high-resolution JPG image. Drop your file here, or browse Supported: PDF · Max 50 MB Upload from Device Googl"
+ },
+ {
+  "label": "word2pdf",
+  "route": "/word-to-pdf",
+  "runText": "Run Word to PDF",
+  "outcome": "download-ready",
+  "downloadName": "qa-sample.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → Word to PDF Convert Microsoft Word (.docx) documents into clean, portable PDF files. Drop your file here, or browse Supported: .docx,application/vnd"
+ },
+ {
+  "label": "xlsx2pdf",
+  "route": "/excel-to-pdf",
+  "runText": "Run Excel to PDF",
+  "outcome": "download-ready",
+  "downloadName": "qa-sample.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → Excel to PDF Render Excel (.xlsx/.xls) workbook sheets into clean formatted PDF tables. Drop your file here, or browse Supported: .xlsx,.xls,applica"
+ },
+ {
+  "label": "jpg2pdf",
+  "route": "/jpg-to-pdf",
+  "runText": "Run JPG to PDF",
+  "outcome": "download-ready",
+  "downloadName": "tiny_images.pdf",
+  "errors": [],
+  "bodySnippet": "Back to PDF Tools Convert PDF 4 document credits remaining Pricing → JPG to PDF Combine one or more JPG images into a neat multi-page PDF. Drop 2 or more files here, or browse Supported: image/jpeg,image/jpg · Max 50 "
+ }
+]

@@ -1,0 +1,591 @@
+{
+ "scores": {
+  "performance": 3,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100
+ },
+ "metrics": {
+  "scores": {
+   "performance": 3,
+   "accessibility": 100,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "fcp": "17.4 s",
+  "lcp": "21.7 s",
+  "tbt": "5,090 ms",
+  "cls": "0.596",
+  "si": "21.4 s",
+  "tti": "38.6 s",
+  "byteWeight": "Total size was 3,200 KiB"
+ },
+ "audits": {
+  "is-on-https": {
+   "score": 1
+  },
+  "redirects-http": {
+   "score": null
+  },
+  "viewport": {
+   "score": 1
+  },
+  "first-contentful-paint": {
+   "score": 0,
+   "displayValue": "17.4 s"
+  },
+  "largest-contentful-paint": {
+   "score": 0,
+   "displayValue": "21.7 s"
+  },
+  "first-meaningful-paint": {
+   "score": null
+  },
+  "speed-index": {
+   "score": 0,
+   "displayValue": "21.4 s"
+  },
+  "screenshot-thumbnails": {
+   "score": 1
+  },
+  "final-screenshot": {
+   "score": 1
+  },
+  "total-blocking-time": {
+   "score": 0,
+   "displayValue": "5,090 ms"
+  },
+  "max-potential-fid": {
+   "score": 0.08,
+   "displayValue": "500 ms"
+  },
+  "cumulative-layout-shift": {
+   "score": 0.11,
+   "displayValue": "0.596"
+  },
+  "errors-in-console": {
+   "score": 1
+  },
+  "server-response-time": {
+   "score": 0,
+   "displayValue": "Root document took 1,600 ms"
+  },
+  "interactive": {
+   "score": 0,
+   "displayValue": "38.6 s"
+  },
+  "user-timings": {
+   "score": null
+  },
+  "critical-request-chains": {
+   "score": 1,
+   "displayValue": "8 chains found"
+  },
+  "redirects": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "image-aspect-ratio": {
+   "score": 1
+  },
+  "image-size-responsive": {
+   "score": 1
+  },
+  "deprecations": {
+   "score": 1
+  },
+  "third-party-cookies": {
+   "score": 1
+  },
+  "mainthread-work-breakdown": {
+   "score": 0,
+   "displayValue": "63.1 s"
+  },
+  "bootup-time": {
+   "score": 0,
+   "displayValue": "16.0 s"
+  },
+  "uses-rel-preconnect": {
+   "score": 1
+  },
+  "font-display": {
+   "score": 1
+  },
+  "diagnostics": {
+   "score": 1
+  },
+  "network-requests": {
+   "score": 1
+  },
+  "network-rtt": {
+   "score": 1,
+   "displayValue": "50 ms"
+  },
+  "network-server-latency": {
+   "score": 1,
+   "displayValue": "1,600 ms"
+  },
+  "main-thread-tasks": {
+   "score": 1
+  },
+  "metrics": {
+   "score": 1
+  },
+  "resource-summary": {
+   "score": 1
+  },
+  "third-party-summary": {
+   "score": 1,
+   "displayValue": "Third-party code blocked the main thread for 100 ms"
+  },
+  "third-party-facades": {
+   "score": null
+  },
+  "largest-contentful-paint-element": {
+   "score": 0,
+   "displayValue": "21,730 ms"
+  },
+  "lcp-lazy-loaded": {
+   "score": null
+  },
+  "layout-shifts": {
+   "score": 0,
+   "displayValue": "2 layout shifts found"
+  },
+  "long-tasks": {
+   "score": 1,
+   "displayValue": "20 long tasks found"
+  },
+  "non-composited-animations": {
+   "score": null
+  },
+  "unsized-images": {
+   "score": 1
+  },
+  "valid-source-maps": {
+   "score": 0
+  },
+  "prioritize-lcp-image": {
+   "score": null
+  },
+  "csp-xss": {
+   "score": 1
+  },
+  "has-hsts": {
+   "score": 1
+  },
+  "origin-isolation": {
+   "score": 1
+  },
+  "clickjacking-mitigation": {
+   "score": 1
+  },
+  "trusted-types-xss": {
+   "score": 1
+  },
+  "script-treemap-data": {
+   "score": 1
+  },
+  "accesskeys": {
+   "score": null
+  },
+  "aria-allowed-attr": {
+   "score": 1
+  },
+  "aria-allowed-role": {
+   "score": 1
+  },
+  "aria-command-name": {
+   "score": null
+  },
+  "aria-conditional-attr": {
+   "score": 1
+  },
+  "aria-deprecated-role": {
+   "score": 1
+  },
+  "aria-dialog-name": {
+   "score": null
+  },
+  "aria-hidden-body": {
+   "score": 1
+  },
+  "aria-hidden-focus": {
+   "score": 1
+  },
+  "aria-input-field-name": {
+   "score": null
+  },
+  "aria-meter-name": {
+   "score": null
+  },
+  "aria-progressbar-name": {
+   "score": null
+  },
+  "aria-prohibited-attr": {
+   "score": 1
+  },
+  "aria-required-attr": {
+   "score": 1
+  },
+  "aria-required-children": {
+   "score": null
+  },
+  "aria-required-parent": {
+   "score": null
+  },
+  "aria-roles": {
+   "score": 1
+  },
+  "aria-text": {
+   "score": null
+  },
+  "aria-toggle-field-name": {
+   "score": null
+  },
+  "aria-tooltip-name": {
+   "score": null
+  },
+  "aria-treeitem-name": {
+   "score": null
+  },
+  "aria-valid-attr-value": {
+   "score": 1
+  },
+  "aria-valid-attr": {
+   "score": 1
+  },
+  "button-name": {
+   "score": 1
+  },
+  "bypass": {
+   "score": null
+  },
+  "color-contrast": {
+   "score": 1
+  },
+  "definition-list": {
+   "score": null
+  },
+  "dlitem": {
+   "score": null
+  },
+  "document-title": {
+   "score": 1
+  },
+  "duplicate-id-aria": {
+   "score": null
+  },
+  "empty-heading": {
+   "score": null
+  },
+  "form-field-multiple-labels": {
+   "score": null
+  },
+  "frame-title": {
+   "score": null
+  },
+  "heading-order": {
+   "score": 1
+  },
+  "html-has-lang": {
+   "score": 1
+  },
+  "html-lang-valid": {
+   "score": 1
+  },
+  "html-xml-lang-mismatch": {
+   "score": null
+  },
+  "identical-links-same-purpose": {
+   "score": null
+  },
+  "image-alt": {
+   "score": null
+  },
+  "image-redundant-alt": {
+   "score": null
+  },
+  "input-button-name": {
+   "score": null
+  },
+  "input-image-alt": {
+   "score": null
+  },
+  "label-content-name-mismatch": {
+   "score": null
+  },
+  "label": {
+   "score": null
+  },
+  "landmark-one-main": {
+   "score": null
+  },
+  "link-name": {
+   "score": 1
+  },
+  "link-in-text-block": {
+   "score": null
+  },
+  "list": {
+   "score": 1
+  },
+  "listitem": {
+   "score": 1
+  },
+  "meta-refresh": {
+   "score": null
+  },
+  "meta-viewport": {
+   "score": 1
+  },
+  "object-alt": {
+   "score": null
+  },
+  "select-name": {
+   "score": 1
+  },
+  "skip-link": {
+   "score": null
+  },
+  "tabindex": {
+   "score": 1
+  },
+  "table-duplicate-name": {
+   "score": 1
+  },
+  "table-fake-caption": {
+   "score": 1
+  },
+  "target-size": {
+   "score": 1
+  },
+  "td-has-header": {
+   "score": 1
+  },
+  "td-headers-attr": {
+   "score": 1
+  },
+  "th-has-data-cells": {
+   "score": null
+  },
+  "valid-lang": {
+   "score": null
+  },
+  "video-caption": {
+   "score": null
+  },
+  "custom-controls-labels": {
+   "score": null
+  },
+  "custom-controls-roles": {
+   "score": null
+  },
+  "focus-traps": {
+   "score": null
+  },
+  "focusable-controls": {
+   "score": null
+  },
+  "interactive-element-affordance": {
+   "score": null
+  },
+  "logical-tab-order": {
+   "score": null
+  },
+  "managed-focus": {
+   "score": null
+  },
+  "offscreen-content-hidden": {
+   "score": null
+  },
+  "use-landmarks": {
+   "score": null
+  },
+  "visual-order-follows-dom": {
+   "score": null
+  },
+  "uses-long-cache-ttl": {
+   "score": 0.5,
+   "displayValue": "1 resource found"
+  },
+  "total-byte-weight": {
+   "score": 0.5,
+   "displayValue": "Total size was 3,200 KiB"
+  },
+  "offscreen-images": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "render-blocking-resources": {
+   "score": 0,
+   "displayValue": "Est savings of 490 ms"
+  },
+  "unminified-css": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "unminified-javascript": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "unused-css-rules": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "unused-javascript": {
+   "score": 0,
+   "displayValue": "Est savings of 1,987 KiB"
+  },
+  "modern-image-formats": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "uses-optimized-images": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "uses-text-compression": {
+   "score": 0,
+   "displayValue": "Est savings of 1,957 KiB"
+  },
+  "uses-responsive-images": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "efficient-animated-content": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "duplicated-javascript": {
+   "score": 1,
+   "displayValue": ""
+  },
+  "legacy-javascript": {
+   "score": 0.5,
+   "displayValue": ""
+  },
+  "doctype": {
+   "score": 1
+  },
+  "charset": {
+   "score": 1
+  },
+  "dom-size": {
+   "score": 1,
+   "displayValue": "426 elements"
+  },
+  "geolocation-on-start": {
+   "score": 1
+  },
+  "inspector-issues": {
+   "score": 1
+  },
+  "no-document-write": {
+   "score": 1
+  },
+  "js-libraries": {
+   "score": null
+  },
+  "notification-on-start": {
+   "score": 1
+  },
+  "paste-preventing-inputs": {
+   "score": 1
+  },
+  "uses-http2": {
+   "score": 1
+  },
+  "uses-passive-event-listeners": {
+   "score": 1
+  },
+  "meta-description": {
+   "score": 1
+  },
+  "http-status-code": {
+   "score": 1
+  },
+  "font-size": {
+   "score": 1,
+   "displayValue": "98.51% legible text"
+  },
+  "link-text": {
+   "score": 1
+  },
+  "crawlable-anchors": {
+   "score": 1
+  },
+  "is-crawlable": {
+   "score": 1
+  },
+  "robots-txt": {
+   "score": 1
+  },
+  "hreflang": {
+   "score": 1
+  },
+  "canonical": {
+   "score": null
+  },
+  "structured-data": {
+   "score": null
+  },
+  "bf-cache": {
+   "score": 1
+  },
+  "cache-insight": {
+   "score": 0,
+   "displayValue": "Est savings of 80 KiB"
+  },
+  "cls-culprits-insight": {
+   "score": 0
+  },
+  "document-latency-insight": {
+   "score": 0,
+   "displayValue": "Est savings of 2 KiB"
+  },
+  "dom-size-insight": {
+   "score": 1
+  },
+  "duplicated-javascript-insight": {
+   "score": 1
+  },
+  "font-display-insight": {
+   "score": 1
+  },
+  "forced-reflow-insight": {
+   "score": 0
+  },
+  "image-delivery-insight": {
+   "score": 1
+  },
+  "inp-breakdown-insight": {
+   "score": null
+  },
+  "lcp-breakdown-insight": {
+   "score": 1
+  },
+  "lcp-discovery-insight": {
+   "score": null
+  },
+  "legacy-javascript-insight": {
+   "score": 1
+  },
+  "modern-http-insight": {
+   "score": 1
+  },
+  "network-dependency-tree-insight": {
+   "score": 0
+  },
+  "render-blocking-insight": {
+   "score": 0,
+   "displayValue": "Est savings of 790 ms"
+  },
+  "third-parties-insight": {
+   "score": 1
+  },
+  "viewport-insight": {
+   "score": 1
+  }
+ }
+}

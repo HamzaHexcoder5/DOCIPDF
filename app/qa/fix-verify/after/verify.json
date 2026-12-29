@@ -1,0 +1,77 @@
+[
+ {
+  "test": "home-1920",
+  "sw": 1920,
+  "iw": 1920
+ },
+ {
+  "test": "home-1440",
+  "sw": 1440,
+  "iw": 1440
+ },
+ {
+  "test": "home-768",
+  "sw": 768,
+  "iw": 768
+ },
+ {
+  "test": "home-375",
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "test": "tools-1320",
+  "sw": 1320,
+  "iw": 1320
+ },
+ {
+  "test": "tools-375",
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "test": "pricing-1440",
+  "sw": 1440,
+  "iw": 1440
+ },
+ {
+  "test": "pricing-band-375",
+  "h": 146,
+  "textWidth": 303,
+  "lineHeight": "16px",
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "test": "pricing-375-table",
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "test": "contact-320",
+  "sw": 320,
+  "iw": 320
+ },
+ {
+  "test": "menu-close",
+  "url": "page=pricing",
+  "sw": 375,
+  "iw": 375
+ },
+ {
+  "test": "workspace-1440",
+  "sw": 1440,
+  "iw": 1440
+ },
+ {
+  "test": "notfound",
+  "sw": 1440,
+  "iw": 1440
+ },
+ {
+  "test": "B-08 raw metadata",
+  "size": 917,
+  "containsPdfLib": false,
+  "containsHopding": false
+ }
+]

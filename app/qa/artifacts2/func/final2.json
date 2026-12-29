@@ -1,0 +1,28 @@
+[
+ {
+  "test": "refresh",
+  "afterFiles": 0,
+  "afterReady": 0
+ },
+ {
+  "test": "sitemap-shot",
+  "title": ""
+ },
+ {
+  "test": "table-mobile",
+  "tb": {
+   "table": {
+    "x": 17,
+    "y": 179,
+    "w": 623,
+    "h": 380
+   },
+   "wrap": {
+    "x": 17,
+    "y": 179,
+    "w": 341,
+    "h": 400
+   }
+  }
+ }
+]

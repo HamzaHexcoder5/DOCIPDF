@@ -1,0 +1,77 @@
+[
+ {
+  "test": "reviews-reliability",
+  "reviewResults": [
+   {
+    "inline": 1,
+    "toast": "Thank you! Your review was submitted for moderation.Dismiss",
+    "alert": null,
+    "posts": [
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    ],
+    "consent": true
+   },
+   {
+    "inline": 1,
+    "toast": "Thank you! Your review was submitted for moderation.Dismiss",
+    "alert": null,
+    "posts": [
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    ],
+    "consent": true
+   },
+   {
+    "inline": 1,
+    "toast": null,
+    "alert": null,
+    "posts": [
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel",
+     "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    ],
+    "consent": true
+   }
+  ],
+  "console": []
+ },
+ {
+  "test": "search-empty",
+  "body": null,
+  "cards": 0
+ },
+ {
+  "test": "human-review-currency",
+  "before": [
+   "₹1,769",
+   "₹1,769"
+  ],
+  "after": [
+   "$19.00",
+   "$19.00",
+   "$19.00"
+  ]
+ },
+ {
+  "test": "edit-page-99",
+  "ready": 1,
+  "alert": null,
+  "summary": "Applied 1 edit(s) and form updates.Download hay-test-1page_edited.pdfPage 1Every Docume"
+ },
+ {
+  "test": "contact-minlength",
+  "invalid": [
+   {
+    "id": "contact-subject",
+    "msg": "Please lengthen this text to 2 characters or more (you are currently using 1 character)."
+   },
+   {
+    "id": "contact-requirement",
+    "msg": "Please lengthen this text to 5 characters or more (you are currently using 3 characters)."
+   }
+  ]
+ }
+]

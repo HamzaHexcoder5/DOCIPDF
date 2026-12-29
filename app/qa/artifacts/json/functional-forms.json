@@ -1,0 +1,103 @@
+{
+ "res": [
+  {
+   "test": "contact-empty-submit",
+   "invalid": [
+    "contact-name",
+    "contact-email",
+    "contact-country",
+    "contact-subject",
+    "contact-requirement"
+   ],
+   "valid": false
+  },
+  {
+   "test": "contact-invalid-email",
+   "emailValid": false,
+   "submitted": 0
+  },
+  {
+   "test": "contact-valid-submit",
+   "confirmationVisible": 1,
+   "reqId": "REQ-MX2F2H81-T2N",
+   "alertMsg": null,
+   "toast": null,
+   "apiCalls": []
+  },
+  {
+   "test": "contact-double-submit",
+   "disabledAfterFirstClick": true
+  },
+  {
+   "test": "review-empty-submit",
+   "invalidFields": [
+    "review-display-name",
+    "review-email",
+    "review-title",
+    "review-comment"
+   ]
+  },
+  {
+   "test": "review-valid-submit",
+   "successVisible": 2,
+   "alert": null,
+   "toast": null,
+   "fieldsStillOnForm": {
+    "name": ""
+   }
+  },
+  {
+   "test": "google-signin-popup",
+   "opened": true,
+   "url": "https://accounts.google.com/v3/signin/identifier?opparams=%253Fcontext_uri%253Dhttps%25253A%25252F%25252Fhay-pdf.ai.studio&dsh=S-2026466574%3A1795991771802328&c",
+   "title": ""
+  },
+  {
+   "test": "google-signin-closed",
+   "toast": "Firebase: Error (auth/popup-closed-by-user).Dismiss",
+   "url": "https://hay-pdf.ai.studio/?page=dashboard"
+  },
+  {
+   "test": "pricing-currency-options",
+   "options": [
+    "USD",
+    "INR",
+    "EUR",
+    "GBP",
+    "CAD",
+    "AUD",
+    "SGD",
+    "AED",
+    "SAR",
+    "JPY",
+    "CNY",
+    "MYR",
+    "IDR",
+    "BRL",
+    "CHF"
+   ]
+  },
+  {
+   "test": "pricing-currency-change",
+   "sample": [
+    "USD",
+    "USD",
+    "USD",
+    "≈ $0 (USD)",
+    "≈ $1.07 (USD)",
+    "≈ $2.14 (USD)"
+   ]
+  },
+  {
+   "test": "pricing-buttons",
+   "count": 3,
+   "texts": [
+    "Get Started",
+    "Buy 10 Credits — ₹99",
+    "Choose Business Yearly — ₹899"
+   ]
+  }
+ ],
+ "consoleMsgs": [],
+ "net": []
+}

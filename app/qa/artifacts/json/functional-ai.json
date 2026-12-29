@@ -1,0 +1,102 @@
+{
+ "res": [
+  {
+   "test": "document-dna",
+   "integrity": "Integrity Score100 / 100Structural Inspection",
+   "aiError": null,
+   "hasRepairs": 1,
+   "passportBtn": 1,
+   "net": []
+  },
+  {
+   "test": "privacy-radar",
+   "findings": "finding before underlying PDF text streams are permanently stripped.Upload a PDF to scan for sensitive informationSupports PDF files up to 50 MB. Processed cleanly with automatic temporary memory cleanup.Cho",
+   "redactBtn": 1,
+   "net": [
+    {
+     "status": 200,
+     "url": "/api/ai/privacy-radar",
+     "body": "{\"findings\":[{\"id\":\"pr_1_1\",\"category\":\"Phone\",\"value\":\"0123456789\",\"pageNumber\":1,\"source\":\"pattern\"},{\"id\":\"pr_2_2\",\"category\":\"Email\",\"value\":\"priya.nair@example-corp.org\",\"pageNumber\":2,\"source\":\""
+    }
+   ]
+  },
+  {
+   "test": "privacy-radar-redact",
+   "downloads": [
+    "D:\\QA\\hay-pdf (3)\\qa\\artifacts\\downloads\\ai-redacted_hay-test-3page.pdf"
+   ],
+   "bodySnippet": "Redacted page(s) 1, 2 and stripped hidden metadata.Download Redacted PDFEvery Document. Perfectly Prepared.Global AI-powered PDF"
+  },
+  {
+   "test": "document-rescue-corrupt",
+   "body": "RescueDocument DNAPricingHow It WorksReviewsFAQPlatformSign InGet StartedRecovery & Formatting RescueDocument RescueRecover damaged PDF cross-references, normalize broken dimensions, and",
+   "net": []
+  },
+  {
+   "test": "layout-memory-guest",
+   "buttons": [
+    "Choose File",
+    "Try Sample PDF",
+    "Choose File",
+    "Try Sample PDF"
+   ],
+   "inputs": 2
+  },
+  {
+   "test": "human-review-guest",
+   "signInPrompt": 2,
+   "buttons": [
+    "Sign In with Google First",
+    "Choose File",
+    "Try Sample PDF",
+    "Confirm & Submit Human Review Order"
+   ],
+   "price": [
+    "₹1,765",
+    "₹1,765"
+   ]
+  },
+  {
+   "test": "admin-guest",
+   "h1": "Admin Sign-In Required",
+   "text": "Sign InGet StartedAdmin Sign-In RequiredSign in with an authorised administrator account to manage requests and reviews.Sign In"
+  }
+ ],
+ "net": [
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  },
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  },
+  {
+   "status": 200,
+   "url": "/api/ai/privacy-radar",
+   "body": "{\"findings\":[{\"id\":\"pr_1_1\",\"category\":\"Phone\",\"value\":\"0123456789\",\"pageNumber\":1,\"source\":\"pattern\"},{\"id\":\"pr_2_2\",\"category\":\"Email\",\"value\":\"priya.nair@example-corp.org\",\"pageNumber\":2,\"source\":\""
+  },
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  },
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  },
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  },
+  {
+   "status": 200,
+   "url": "/api/exchange-rates",
+   "body": "{\"available\":true,\"base\":\"USD\",\"rates\":{\"USD\":1,\"INR\":92.944558,\"EUR\":0.913638,\"GBP\":0.76313,\"CAD\":1.42427,\"AUD\":1.502995,\"SGD\":1.290683,\"AED\":3.6725,\"SAR\":3.75,\"JPY\":159.51762,\"CNY\":6.674992,\"MYR\":4."
+  }
+ ]
+}

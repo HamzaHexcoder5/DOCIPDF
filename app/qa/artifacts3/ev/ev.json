@@ -1,0 +1,71 @@
+[
+ {
+  "test": "pricing-currency-initial",
+  "sels": [
+   {
+    "id": "pricing-currency",
+    "count": 15
+   },
+   {
+    "id": "footer-currency",
+    "count": 15
+   }
+  ],
+  "prices": [
+   "₹899",
+   "₹2,388",
+   "₹1,489",
+   "₹74"
+  ]
+ },
+ {
+  "test": "footer-usd",
+  "body": [
+   "₹899",
+   "₹2,388",
+   "₹1,489",
+   "₹74",
+   "₹899",
+   "₹0",
+   "$0",
+   "₹99"
+  ]
+ },
+ {
+  "test": "checkout-usd",
+  "dlg": "Verify & Confirm Checkout Please review your server-validated checkout amount. Credits or subscriptions activate only after payment verification. Pay as You Go One-time payment · No recurring subscription Grants +10 document-processing cred"
+ },
+ {
+  "test": "contact-a-at-b",
+  "confirmed": 1
+ },
+ {
+  "test": "contact-whitespace",
+  "confirmed": 0,
+  "alert": null,
+  "toast": null
+ },
+ {
+  "test": "human-review-guest",
+  "toast": null,
+  "alert": null,
+  "url": "page=human-review"
+ },
+ {
+  "test": "extract-negative",
+  "ready": true
+ },
+ {
+  "test": "crop-999",
+  "value": "999"
+ },
+ {
+  "test": "split-double-dash",
+  "ready": true
+ },
+ {
+  "test": "reviews-dual",
+  "inline": false,
+  "toast": false
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "case": "placeholder-throttled",
+  "found": false,
+  "ms": 10635,
+  "ph": null
+ },
+ {
+  "case": "menu-panel-667",
+  "panelInfo": {
+   "x": 0,
+   "y": 63,
+   "w": 375,
+   "h": 547,
+   "overflowY": "auto",
+   "scrollH": 663,
+   "clientH": 546,
+   "bottomOut": -57
+  }
+ },
+ {
+  "case": "menu-nav-pricing",
+  "url": "?page=pricing",
+  "h1": "Simple, Transparent HAY PDF Pricing",
+  "menuOpen": true
+ },
+ {
+  "case": "reviews-stars",
+  "starSvgs": 0,
+  "labels": [],
+  "avg": "Overall Average Rating: 4.8 / 5 (4 published reviews)"
+ },
+ {
+  "case": "get-started",
+  "url": "?page=register",
+  "h1": "Create Your HAY PDF Account"
+ },
+ {
+  "case": "dna-mobile-gap",
+  "gap": 32
+ }
+]

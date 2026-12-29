@@ -1,0 +1,6 @@
+Hi Shreya, the updated DociPDF build is ready for deployment. Before launch, please handle these two account setups directly:
+
+1. Firebase: verify the admin Google accounts, register their Firebase UIDs under admins, and publish the supplied Firestore rules with the app rollout. Add the matching Firebase service account in Hostinger's secure server settings.
+2. Stripe: configure the account in test mode and add the API key and webhook signing secret in the same secure settings. Please keep live payments off until the test purchase is verified and you approve activation.
+
+Once these are in place, I can finish the deployment checks using the Hostinger access you already provided.

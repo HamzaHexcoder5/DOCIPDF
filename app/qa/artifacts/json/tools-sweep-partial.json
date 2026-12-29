@@ -1,0 +1,60 @@
+[
+ {
+  "id": "merge-pdf",
+  "name": "Merge PDF",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptMime": "application/pdf",
+  "h1": "Merge PDF",
+  "uploadAlert": null,
+  "fileListed": 1,
+  "resultReady": 1,
+  "errorText": null,
+  "state": "ready",
+  "status": "processed",
+  "elapsedMs": 21370,
+  "consoleErrors": [],
+  "failures": [],
+  "downloads": [
+   "HAY_PDF_Merged.pdf"
+  ]
+ },
+ {
+  "id": "split-pdf",
+  "name": "Split PDF",
+  "category": "Organise PDF",
+  "supported": true,
+  "acceptMime": "application/pdf",
+  "h1": "Split PDF",
+  "uploadAlert": null,
+  "fileListed": 1,
+  "resultReady": 1,
+  "errorText": null,
+  "state": "ready",
+  "status": "processed",
+  "elapsedMs": 18235,
+  "consoleErrors": [],
+  "failures": [],
+  "downloads": [
+   "hay-test-3page_split.zip"
+  ]
+ },
+ {
+  "id": "redact-pdf",
+  "name": "Permanently redact selected information",
+  "category": "PDF Security",
+  "supported": true,
+  "acceptMime": "application/pdf",
+  "h1": "Permanently redact selected information",
+  "uploadAlert": null,
+  "fileListed": 1,
+  "resultReady": 0,
+  "errorText": "Enter at least one sensitive term to permanently redact, or use Privacy Radar for automatic detection.",
+  "state": "alert",
+  "status": "error",
+  "elapsedMs": 12545,
+  "consoleErrors": [],
+  "failures": [],
+  "downloads": []
+ }
+]

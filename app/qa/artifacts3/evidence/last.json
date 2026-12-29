@@ -1,0 +1,40 @@
+[
+ {
+  "test": "review-consent-unchecked",
+  "inline": 0,
+  "toast": "Thank you! Your review was submitted for moderation.Dismiss",
+  "alert": null,
+  "invalid": [
+   "review-display-name",
+   "review-email",
+   "review-title",
+   "review-comment"
+  ]
+ },
+ {
+  "test": "human-review-no-file",
+  "toast": null,
+  "alert": null,
+  "body": "Upload the PDF needing human reviewSupports PDF files up to 50 MB. Processed cleanly with automatic tempor"
+ },
+ {
+  "test": "contact-country-spaces",
+  "confirmation": 0,
+  "toast": null,
+  "alert": null
+ },
+ {
+  "test": "crop-valid-24",
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 612,
+   "height": 792
+  },
+  "summary": "Cropped 24pt margin from all pages.Download hay-test-1page_cropped."
+ },
+ {
+  "test": "split-dash",
+  "ready": 1
+ }
+]

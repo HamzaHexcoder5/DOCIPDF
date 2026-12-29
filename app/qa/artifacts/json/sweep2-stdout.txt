@@ -1,0 +1,84 @@
+merge-pdf: processed |  | 10423ms | console=0 net=0
+split-pdf: processed |  | 8161ms | console=0 net=0
+extract-pages: processed |  | 10408ms | console=0 net=0
+delete-pages: processed |  | 7672ms | console=0 net=0
+reorder-pages: processed |  | 10274ms | console=0 net=0
+duplicate-pages: processed |  | 7729ms | console=0 net=0
+rotate-pages: processed |  | 8420ms | console=0 net=0
+crop-pages: processed |  | 11243ms | console=0 net=0
+add-page-numbers: processed |  | 8427ms | console=0 net=0
+add-headers-footers: processed |  | 8133ms | console=0 net=0
+reverse-pages: processed |  | 7230ms | console=0 net=0
+remove-blank-pages: processed |  | 8208ms | console=0 net=0
+extract-selected-pages: processed |  | 6568ms | console=0 net=0
+pdf-to-word: processed |  | 7867ms | console=0 net=0
+word-to-pdf: error | Can't find end of central directory : is this a zip file ? If it is, see https://stuk.gith | 8340ms | console=0 net=0
+pdf-to-excel: processed |  | 10274ms | console=0 net=0
+excel-to-pdf: processed |  | 6662ms | console=0 net=0
+pdf-to-powerpoint: unsupported-rendered |  | 4440ms | console=0 net=0
+powerpoint-to-pdf: unsupported-rendered |  | 3501ms | console=0 net=0
+pdf-to-jpg: processed |  | 9894ms | console=0 net=0
+pdf-to-png: processed |  | 9617ms | console=0 net=0
+jpg-to-pdf: processed |  | 7426ms | console=0 net=0
+png-to-pdf: processed |  | 8564ms | console=0 net=0
+html-to-pdf: processed |  | 6545ms | console=0 net=0
+text-to-pdf: processed |  | 4478ms | console=0 net=0
+pdf-to-text: processed |  | 6127ms | console=0 net=0
+pdf-to-image: processed |  | 10633ms | console=0 net=0
+compress-pdf: processed |  | 7517ms | console=0 net=0
+compress-low: processed |  | 8677ms | console=0 net=0
+compress-recommended: processed |  | 9047ms | console=0 net=0
+compress-high: processed |  | 7772ms | console=0 net=0
+compress-custom: processed |  | 7731ms | console=0 net=0
+add-text: error | Add at least one edit action to the canvas list before exporting. | 7876ms | console=0 net=0
+edit-text: error | Add at least one edit action to the canvas list before exporting. | 7279ms | console=0 net=0
+add-images: error | Add at least one edit action to the canvas list before exporting. | 7873ms | console=0 net=0
+add-shapes: error | Add at least one edit action to the canvas list before exporting. | 7098ms | console=0 net=0
+highlight-text: error | Add at least one edit action to the canvas list before exporting. | 8517ms | console=0 net=0
+underline-text: error | Add at least one edit action to the canvas list before exporting. | 6596ms | console=0 net=0
+add-comments: error | Add at least one edit action to the canvas list before exporting. | 6876ms | console=0 net=0
+add-annotations: error | Add at least one edit action to the canvas list before exporting. | 6681ms | console=0 net=0
+add-watermarks: processed |  | 9337ms | console=0 net=0
+add-digital-signatures: error | Add at least one edit action to the canvas list before exporting. | 7959ms | console=0 net=0
+fill-pdf-forms: processed |  | 6065ms | console=0 net=0
+add-checkboxes: error | Add at least one edit action to the canvas list before exporting. | 11185ms | console=0 net=0
+add-links: error | Add at least one edit action to the canvas list before exporting. | 7910ms | console=0 net=0
+add-drawing-tools: error | Add at least one edit action to the canvas list before exporting. | 7827ms | console=0 net=0
+protect-pdf: unsupported-rendered |  | 3710ms | console=0 net=0
+remove-password: unsupported-rendered |  | 4092ms | console=0 net=0
+add-permissions: unsupported-rendered |  | 3441ms | console=0 net=0
+remove-restrictions: unsupported-rendered |  | 3704ms | console=0 net=0
+redact-pdf: error | Enter at least one sensitive term to permanently redact, or use Privacy Radar for automati | 7082ms | console=0 net=0
+flatten-forms: processed |  | 7487ms | console=0 net=0
+remove-metadata: processed |  | 7891ms | console=0 net=0
+inspect-permissions: processed |  | 10163ms | console=0 net=0
+ocr-scanned-pdf: ai-skipped |  | 7360ms | console=0 net=0
+searchable-pdf: ai-skipped |  | 8976ms | console=0 net=0
+extract-text: processed |  | 7910ms | console=0 net=0
+scanned-pdf-to-word: ai-skipped |  | 7042ms | console=0 net=0
+extract-text-images: ai-skipped |  | 9725ms | console=0 net=0
+multilingual-ocr: ai-skipped |  | 8958ms | console=0 net=0
+review-uncertain-ocr: ai-skipped |  | 6298ms | console=0 net=0
+detect-damaged: processed |  | 9030ms | console=0 net=0
+check-missing-fonts: processed |  | 10141ms | console=0 net=0
+detect-blank-pages: processed |  | 9123ms | console=0 net=0
+detect-duplicate-pages: processed |  | 9272ms | console=0 net=0
+detect-orientation: processed |  | 7796ms | console=0 net=0
+detect-unusual-dimensions: processed |  | 7594ms | console=0 net=0
+check-text-quality: processed |  | 6543ms | console=0 net=0
+check-image-quality: processed |  | 6697ms | console=0 net=0
+broken-structure: processed |  | 8242ms | console=0 net=0
+compare-pdfs: processed |  | 11258ms | console=0 net=0
+visual-layout-diff: processed |  | 11967ms | console=0 net=0
+quality-report: processed |  | 9245ms | console=0 net=0
+metadata-viewer: processed |  | 9487ms | console=0 net=0
+page-counter: processed |  | 7130ms | console=0 net=0
+size-checker: processed |  | 7990ms | console=0 net=0
+info-viewer: processed |  | 6495ms | console=0 net=0
+pdf-to-grayscale: processed |  | 9289ms | console=0 net=0
+add-bookmarks: processed |  | 8940ms | console=0 net=0
+remove-bookmarks: processed |  | 6478ms | console=0 net=0
+extract-images: processed |  | 10267ms | console=0 net=0
+extract-tables: processed |  | 8101ms | console=0 net=0
+generate-reports: processed |  | 4996ms | console=0 net=0
+SUMMARY {"processed":57,"error":14,"unsupported-rendered":6,"ai-skipped":6}

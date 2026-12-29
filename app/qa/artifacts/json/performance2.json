@@ -1,0 +1,226 @@
+[
+ {
+  "route": "home",
+  "vp": "desktop",
+  "w": 1920,
+  "h": 1080,
+  "intro": true,
+  "wallMs": 12237,
+  "netBytes": 161,
+  "netRequests": 13,
+  "byType": {
+   "Document": 1,
+   "Stylesheet": 2,
+   "Script": 2,
+   "Font": 5,
+   "Fetch": 3
+  },
+  "fcp": 5028,
+  "dcl": 4386,
+  "load": 4386,
+  "lcp": 5532,
+  "lcpEl": "H1|text-4xl sm:text-6xl lg:text-[4.15rem] font-display font-extrabold text-[#400847|Your Documents Deserve Better.",
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.00015438773603423903,
+    "t": 5378,
+    "src": [
+     "NAV.hidden lg:flex items-center gap-6",
+     "DIV.hidden lg:flex items-center gap-3 shrink-0",
+     "SPAN.absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full "
+    ]
+   }
+  ],
+  "tbt": 1102,
+  "long": 5,
+  "resEntries": 6,
+  "blockedByIntro": 0
+ },
+ {
+  "route": "home",
+  "vp": "desktop",
+  "w": 1920,
+  "h": 1080,
+  "intro": false,
+  "wallMs": 10187,
+  "netBytes": 147,
+  "netRequests": 12,
+  "byType": {
+   "Document": 1,
+   "Stylesheet": 2,
+   "Script": 1,
+   "Font": 5,
+   "Fetch": 3
+  },
+  "fcp": 3756,
+  "dcl": 3148,
+  "load": 3149,
+  "lcp": 4260,
+  "lcpEl": "H1|text-4xl sm:text-6xl lg:text-[4.15rem] font-display font-extrabold text-[#400847|Your Documents Deserve Better.",
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.00015438773603423903,
+    "t": 4108,
+    "src": [
+     "NAV.hidden lg:flex items-center gap-6",
+     "DIV.hidden lg:flex items-center gap-3 shrink-0",
+     "SPAN.absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full "
+    ]
+   }
+  ],
+  "tbt": 985,
+  "long": 5,
+  "resEntries": 5,
+  "blockedByIntro": 0
+ },
+ {
+  "route": "tools",
+  "vp": "mobile",
+  "w": 375,
+  "h": 667,
+  "intro": true,
+  "wallMs": 8928,
+  "netBytes": 399,
+  "netRequests": 14,
+  "byType": {
+   "Document": 1,
+   "Stylesheet": 2,
+   "Script": 4,
+   "Font": 3,
+   "Fetch": 4
+  },
+  "fcp": 3104,
+  "dcl": 2800,
+  "load": 2817,
+  "lcp": 3668,
+  "lcpEl": "P|mt-2 text-[#400847]/90 font-medium|Search across 83 PDF organisation, conversion, compression, ",
+  "cls": 0.465,
+  "shifts": [
+   {
+    "v": 0.4645354645354645,
+    "t": 3619,
+    "src": [
+     "FOOTER.bg-[#400847] text-white mt-20 overflow-hidden"
+    ]
+   },
+   {
+    "v": 0.00014746100691405387,
+    "t": 3698,
+    "src": [
+     "DIV.px-3 py-2 rounded-xl font-mono text-xs font-bold b",
+     "DIV.px-3 py-2 rounded-xl font-mono text-xs font-bold b"
+    ]
+   }
+  ],
+  "tbt": 885,
+  "long": 5,
+  "resEntries": 10,
+  "blockedByIntro": 0
+ },
+ {
+  "route": "tools",
+  "vp": "mobile",
+  "w": 375,
+  "h": 667,
+  "intro": false,
+  "wallMs": 10430,
+  "netBytes": 385,
+  "netRequests": 13,
+  "byType": {
+   "Document": 1,
+   "Stylesheet": 2,
+   "Script": 3,
+   "Font": 3,
+   "Fetch": 4
+  },
+  "fcp": 4600,
+  "dcl": 4339,
+  "load": 4340,
+  "lcp": 6244,
+  "lcpEl": "P|mt-2 text-[#400847]/90 font-medium|Search across 83 PDF organisation, conversion, compression, ",
+  "cls": 0.465,
+  "shifts": [
+   {
+    "v": 0.4645354645354645,
+    "t": 6216,
+    "src": [
+     "FOOTER.bg-[#400847] text-white mt-20 overflow-hidden"
+    ]
+   },
+   {
+    "v": 0.00014746100691405387,
+    "t": 6291,
+    "src": [
+     "DIV.px-3 py-2 rounded-xl font-mono text-xs font-bold b",
+     "DIV.px-3 py-2 rounded-xl font-mono text-xs font-bold b"
+    ]
+   }
+  ],
+  "tbt": 666,
+  "long": 4,
+  "resEntries": 9,
+  "blockedByIntro": 0
+ },
+ {
+  "route": "pricing",
+  "vp": "desktop",
+  "w": 1920,
+  "h": 1080,
+  "intro": false,
+  "wallMs": 8112,
+  "netBytes": 396,
+  "netRequests": 17,
+  "byType": {
+   "Document": 1,
+   "Stylesheet": 2,
+   "Script": 3,
+   "Font": 6,
+   "Fetch": 5
+  },
+  "fcp": 2320,
+  "dcl": 2048,
+  "load": 2050,
+  "lcp": 3060,
+  "lcpEl": "P|text-lg sm:text-xl font-display font-bold leading-snug|Get 12 months of HAY PDF Business for just ₹899 instead of ₹",
+  "cls": 0.465,
+  "shifts": [
+   {
+    "v": 0.46331725472342916,
+    "t": 2980,
+    "src": [
+     "FOOTER.bg-[#400847] text-white mt-20 overflow-hidden",
+     "DIV.max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-c"
+    ]
+   },
+   {
+    "v": 0.0016606032092365453,
+    "t": 3178,
+    "src": [
+     "DIV.rounded-2xl bg-white border border-[#400847]/15 p-"
+    ]
+   },
+   {
+    "v": 0.0002589375060281636,
+    "t": 2412,
+    "src": [
+     "NAV.hidden lg:flex items-center gap-6",
+     "DIV.hidden lg:flex items-center gap-3 shrink-0",
+     "P."
+    ]
+   },
+   {
+    "v": 0.000008418973820779088,
+    "t": 3080,
+    "src": [
+     "DIV.flex items-center gap-2 shrink-0"
+    ]
+   }
+  ],
+  "tbt": 845,
+  "long": 8,
+  "resEntries": 10,
+  "blockedByIntro": 0
+ }
+]

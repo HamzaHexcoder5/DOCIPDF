@@ -1,0 +1,972 @@
+[
+ {
+  "route": "home",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 5,
+    "targets": [
+     {
+      "target": ".shadow-sm.py-2.hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".py-3\\.5.text-base.hover\\:bg-\\[\\#E54E04\\] > span",
+      "html": "<span>Upload PDF</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".space-y-5 > .justify-between.items-center.flex > .font-mono.text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<span class=\"text-xs font-mono font-semibold text-[#FF5A0A]\">PDF / DOCX / XLSX / IMG</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5.shadow-sm.hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "home",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 3,
+    "targets": [
+     {
+      "target": ".py-3\\.5.text-base.hover\\:bg-\\[\\#E54E04\\] > span",
+      "html": "<span>Upload PDF</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".space-y-5 > .justify-between.items-center.flex > .font-mono.text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<span class=\"text-xs font-mono font-semibold text-[#FF5A0A]\">PDF / DOCX / XLSX / IMG</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5.shadow-sm.hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "tools",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 5,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(18) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > .text-\\[\\#FF5A0A\\].font-semibold",
+      "html": "<span class=\"font-semibold text-[#FF5A0A]\">Coming Soon</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(19) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > .text-\\[\\#FF5A0A\\].font-semibold",
+      "html": "<span class=\"font-semibold text-[#FF5A0A]\">Coming Soon</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(44) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > span",
+      "html": "<span>Edit PDF</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #9d919f, background color: #fdfcfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "tools",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 6,
+    "targets": [
+     {
+      "target": "div:nth-child(18) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > .text-\\[\\#FF5A0A\\].font-semibold",
+      "html": "<span class=\"font-semibold text-[#FF5A0A]\">Coming Soon</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(19) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > .text-\\[\\#FF5A0A\\].font-semibold",
+      "html": "<span class=\"font-semibold text-[#FF5A0A]\">Coming Soon</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(41) > .group.text-left.p-6 > div > .gap-2.text-\\[\\#5D4B61\\].justify-between > span",
+      "html": "<span>Edit PDF</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.82 (foreground color: #a094a2, background color: #fdfcfd, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(41) > .group.text-left.p-6 > div > h2",
+      "html": "<h2 class=\"mt-2 text-lg font-display font-bold text-[#400847] group-hover:text-[#FF5A0A] transition-colors\">Add watermarks</h2>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.25 (foreground color: #8f6e93, background color: #fdfcfd, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "document-rescue",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".py-2.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "document-rescue",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "document-dna",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".py-2.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "document-dna",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "privacy-radar",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".py-2.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "privacy-radar",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "layout-memory",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 3,
+    "targets": [
+     {
+      "target": ".py-2.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".p-6.border-\\[\\#400847\\]\\/15.space-y-4:nth-child(1) > .space-y-3 > .border-dashed.p-8.sm\\:p-10 > .flex-wrap.gap-3.mt-6 > .px-5.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".p-6.border-\\[\\#400847\\]\\/15.space-y-4:nth-child(2) > .space-y-3 > .border-dashed.p-8.sm\\:p-10 > .flex-wrap.gap-3.mt-6 > .px-5.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "layout-memory",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".p-6.border-\\[\\#400847\\]\\/15.space-y-4:nth-child(1) > .space-y-3 > .border-dashed.p-8.sm\\:p-10 > .flex-wrap.gap-3.mt-6 > .px-5.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".p-6.border-\\[\\#400847\\]\\/15.space-y-4:nth-child(2) > .space-y-3 > .border-dashed.p-8.sm\\:p-10 > .flex-wrap.gap-3.mt-6 > .px-5.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "pricing",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "pricing",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "help": "Scrollable region must have keyboard access",
+    "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".overflow-x-auto",
+      "html": "<div class=\"overflow-x-auto\">",
+      "failure": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "how-it-works",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".py-3 > span",
+      "html": "<span>Explore All PDF Tools</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "how-it-works",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".py-3 > span",
+      "html": "<span>Explore All PDF Tools</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "reviews",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\].py-2.shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".py-3",
+      "html": "<button type=\"submit\" class=\"w-full py-3 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white font-semibold text-sm cursor-pointer disabled:opacity-50\" tabindex=\"0\">Submit Review</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "reviews",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".py-3",
+      "html": "<button type=\"submit\" class=\"w-full py-3 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white font-semibold text-sm cursor-pointer disabled:opacity-50\" tabindex=\"0\">Submit Review</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "contact",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".py-2.hover\\:bg-\\[\\#E54E04\\].shadow-sm",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".py-3 > span",
+      "html": "<span>Submit Customer Requirement</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "contact",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".py-3 > span",
+      "html": "<span>Submit Customer Requirement</span>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "human-review",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 3,
+    "targets": [
+     {
+      "target": ".py-2.bg-\\[\\#FF5A0A\\].hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".px-6",
+      "html": "<button type=\"submit\" class=\"px-6 py-3 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white font-semibold text-sm cursor-pointer disabled:opacity-50\" tabindex=\"0\">Confirm &amp; Submit Human Review Or",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "human-review",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".px-5",
+      "html": "<button type=\"button\" class=\"px-5 py-2.5 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer\">Choose File</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".py-3",
+      "html": "<button type=\"submit\" class=\"px-6 py-3 rounded-xl bg-[#FF5A0A] hover:bg-[#E54E04] text-white font-semibold text-sm cursor-pointer disabled:opacity-50\" tabindex=\"0\">Confirm &amp; Submit Human Review Or",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "about",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "about",
+  "viewport": "mobile",
+  "violations": []
+ },
+ {
+  "route": "faq",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "faq",
+  "viewport": "mobile",
+  "violations": []
+ },
+ {
+  "route": "privacy",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "privacy",
+  "viewport": "mobile",
+  "violations": []
+ },
+ {
+  "route": "terms",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "terms",
+  "viewport": "mobile",
+  "violations": []
+ },
+ {
+  "route": "refunds",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "refunds",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "help": "Heading levels should only increase by one",
+    "description": "Ensure the order of headings is semantically correct",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": "div:nth-child(2) > h3",
+      "html": "<h3 class=\"text-sm font-semibold text-[#E7B0DE] mb-4\">Platform</h3>",
+      "failure": "Fix any of the following:\n  Heading order invalid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "security",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "security",
+  "viewport": "mobile",
+  "violations": []
+ },
+ {
+  "route": "blog",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 4,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(1) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(2) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(3) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "blog",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 3,
+    "targets": [
+     {
+      "target": "div:nth-child(1) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(2) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": "div:nth-child(3) > article > .text-\\[\\#FF5A0A\\].text-xs",
+      "html": "<p class=\"text-xs text-[#FF5A0A] font-semibold\">Document Guide</p>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "login",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".text-\\[\\#FF5A0A\\]",
+      "html": "<button type=\"button\" class=\"text-[#FF5A0A] font-semibold underline cursor-pointer\">Get Started</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "login",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".text-\\[\\#FF5A0A\\]",
+      "html": "<button type=\"button\" class=\"text-[#FF5A0A] font-semibold underline cursor-pointer\">Get Started</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "register",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 2,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "target": ".text-\\[\\#FF5A0A\\]",
+      "html": "<button type=\"button\" class=\"text-[#FF5A0A] font-semibold underline cursor-pointer\">Sign In</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "register",
+  "viewport": "mobile",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".text-\\[\\#FF5A0A\\]",
+      "html": "<button type=\"button\" class=\"text-[#FF5A0A] font-semibold underline cursor-pointer\">Sign In</button>",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ff5a0a, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "dashboard",
+  "viewport": "desktop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "nodes": 1,
+    "targets": [
+     {
+      "target": ".hover\\:bg-\\[\\#E54E04\\]",
+      "html": "<button type=\"button\" class=\"px-4 py-2 text-sm font-semibold text-white bg-[#FF5A0A] hover:bg-[#E54E04] rounded-lg shadow-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer\" tabindex=\"0\">G",
+      "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #ffffff, background color: #ff5a0a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "route": "dashboard",
+  "viewport": "mobile",
+  "violations": []
+ }
+]

@@ -1,0 +1,150 @@
+[
+ {
+  "test": "viewport-320",
+  "route": "home",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "tools",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "pricing",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "contact",
+  "sw": 367,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "document-dna",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "reviews",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "viewport-320",
+  "route": "tools",
+  "sw": 305,
+  "iw": 320,
+  "bodyOverflowX": "visible"
+ },
+ {
+  "test": "unknown-route",
+  "status": 200,
+  "title": "HAY PDF – Every Document. Perfectly Prepared.",
+  "h1": "Your Documents Deserve Better.",
+  "url": "https://hay-pdf.ai.studio/?page=does-not-exist"
+ },
+ {
+  "test": "unknown-path",
+  "status": 200,
+  "title": "HAY PDF – Every Document. Perfectly Prepared.",
+  "h1": "Your Documents Deserve Better."
+ },
+ {
+  "test": "browser-history",
+  "afterNav": {
+   "url": "https://hay-pdf.ai.studio/?page=tools",
+   "title": "All PDF Tools Online | HAY PDF"
+  },
+  "afterBack": {
+   "url": "https://hay-pdf.ai.studio/?page=home",
+   "title": "HAY PDF – Every Document. Perfectly Prepared.",
+   "h1": "Your Documents Deserve Better."
+  },
+  "afterFwd": {
+   "url": "https://hay-pdf.ai.studio/?page=tools",
+   "h1": "All PDF Tools"
+  }
+ },
+ {
+  "test": "refresh-state",
+  "beforeRefresh": {
+   "ready": 1,
+   "files": 1
+  },
+  "afterRefresh": {
+   "ready": 0,
+   "files": 0,
+   "alert": null
+  }
+ },
+ {
+  "test": "keyboard-focus",
+  "outline": [
+   {
+    "tag": "button",
+    "text": "HAY PDF Home",
+    "outline": "none 0.666667px rgb(16, 16, 16)",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"
+   },
+   {
+    "tag": "button",
+    "text": "Home",
+    "outline": "auto 0.666667px rgb(46, 11, 50)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "All PDF Tools",
+    "outline": "auto 0.666667px rgb(16, 16, 16)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "Document Rescue",
+    "outline": "auto 0.666667px rgba(62, 8, 69, 0.757)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "Document DNA",
+    "outline": "auto 0.666667px rgba(19, 16, 19, 0.98)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "Pricing",
+    "outline": "auto 0.666667px rgb(16, 16, 16)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "How It Works",
+    "outline": "auto 0.666667px rgba(54, 10, 59, 0.792)",
+    "boxShadow": "none"
+   },
+   {
+    "tag": "button",
+    "text": "Reviews",
+    "outline": "auto 0.666667px rgba(62, 8, 69, 0.757)",
+    "boxShadow": "none"
+   }
+  ]
+ },
+ {
+  "test": "js-disabled",
+  "bodyTextLength": "JS-STILL-ON",
+  "visibleText": "skip"
+ }
+]

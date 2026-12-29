@@ -1,0 +1,172 @@
+[
+ {
+  "test": "A-01 hero gap",
+  "navBottom": 68,
+  "eyebrowTop": 154,
+  "gap": 86
+ },
+ {
+  "test": "A-01 mobile gap",
+  "gap": 16
+ },
+ {
+  "test": "A-02 sheen",
+  "barHeight": null,
+  "hasBlur": true,
+  "titleOnTop": true
+ },
+ {
+  "test": "A-08 DNA gap",
+  "gap": 16
+ },
+ {
+  "test": "A-03 tools copy",
+  "textIsTop": true,
+  "tag": "P"
+ },
+ {
+  "test": "A-04 currency",
+  "cardW": 536,
+  "emptyRight": 190,
+  "hasCustomSelect": true
+ },
+ {
+  "test": "A-05 table",
+  "region": true,
+  "tabIndex": "0",
+  "thFont": "13px",
+  "thWeight": "700",
+  "hint": true
+ },
+ {
+  "test": "A-06 contact 320",
+  "sw": 320,
+  "iw": 320
+ },
+ {
+  "test": "A-07 menu",
+  "url": "?page=pricing",
+  "menuVisible": false
+ },
+ {
+  "test": "A-10 CTA",
+  "bg": "rgb(200, 61, 0)",
+  "color": "rgb(255, 255, 255)"
+ },
+ {
+  "test": "B-01 split abc",
+  "alert": "Use page numbers with commas or hyphens only (for example 1, 3-4).",
+  "ready": 0
+ },
+ {
+  "test": "B-11 extract",
+  "negative": {
+   "alert": "\"-1\" is not a valid page or range.",
+   "ready": 0
+  },
+  "valid": {
+   "ready": 1
+  }
+ },
+ {
+  "test": "B-12 crop",
+  "invalid": {
+   "alert": "Crop margin must be a number between 5 and 120 points.",
+   "ready": 0
+  },
+  "valid": {
+   "ready": 1
+  }
+ },
+ {
+  "test": "B-10 empty text",
+  "alert": "Enter some text before converting.",
+  "ready": 0
+ },
+ {
+  "test": "B-09 word",
+  "alert": "\"hay-test-1page.pdf\" is not an accepted file format for this tool."
+ },
+ {
+  "test": "B-06 human review guest",
+  "popup": false,
+  "toast": "Google sign-in cancelled.Dismiss"
+ },
+ {
+  "test": "B-20 queue",
+  "queued": 0,
+  "toast": "Enter text before queueing an edit.Dismiss"
+ },
+ {
+  "test": "B-22 tool",
+  "h1": "This tool link is not valid"
+ },
+ {
+  "test": "B-21 page",
+  "h1": "We could not find that page"
+ },
+ {
+  "test": "B-24 titles",
+  "unique": 7,
+  "titles": {
+   "about": "About HAY PDF | HAY PDF",
+   "faq": "Help Centre & FAQ | HAY PDF",
+   "privacy": "Privacy Policy | HAY PDF",
+   "terms": "Terms and Conditions | HAY PDF",
+   "refunds": "Refund Policy | HAY PDF",
+   "security": "Security | HAY PDF",
+   "blog": "HAY PDF Journal | HAY PDF"
+  }
+ },
+ {
+  "test": "B-05/B-19 contact",
+  "whitespace": {
+   "error": "Please enter your name (at least 2 characters).",
+   "confirmation": 0
+  },
+  "email": "Please enter a valid email address, for example name@company.com."
+ },
+ {
+  "test": "B-18 attachment",
+  "accept": ".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt"
+ },
+ {
+  "test": "B-08 metadata",
+  "title": "",
+  "author": "",
+  "producer": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+  "creator": ""
+ },
+ {
+  "test": "B-02 upload type",
+  "alert": "\"not-a-pdf.txt\" is not an accepted file format for this tool."
+ },
+ {
+  "test": "B-14 upload options",
+  "buttons": [
+   "Back to PDF Tools",
+   "Pricing →",
+   "Upload from Device",
+   "Google Drive",
+   "Dropbox",
+   "OneDrive",
+   "Try Sample PDF",
+   "Run Merge PDF"
+  ]
+ },
+ {
+  "test": "B-13 language control",
+  "exists": true,
+  "options": 9,
+  "value": "en"
+ },
+ {
+  "test": "B-23 beforeunload",
+  "prevented": true
+ },
+ {
+  "test": "B-03 guest limit",
+  "banner": true,
+  "runDisabled": true
+ }
+]

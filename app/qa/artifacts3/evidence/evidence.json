@@ -1,0 +1,108 @@
+[
+ {
+  "test": "contact-whitespace",
+  "confirmation": 0,
+  "alert": null,
+  "toast": null,
+  "api": [],
+  "nameStill": "   "
+ },
+ {
+  "test": "contact-email-nottld",
+  "confirmation": 1,
+  "api": [
+   {
+    "url": "/api/customer-requests/submit",
+    "status": 200
+   }
+  ],
+  "req": "REQ-MX3C6VCM-XWB"
+ },
+ {
+  "test": "human-review-guest",
+  "toast": null,
+  "alert": null,
+  "api": [],
+  "url": "page=human-review"
+ },
+ {
+  "test": "reviews-double",
+  "inline": null,
+  "toast": null
+ },
+ {
+  "test": "crop-invalid",
+  "crops": [
+   {
+    "v": "-5",
+    "summary": "Cropped -5pt margin from all pages.Download hay-test-1page_cropped.pdfPage 1Every Docum",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "width": 612,
+     "height": 792
+    }
+   },
+   {
+    "v": "999",
+    "summary": "Cropped 999pt margin from all pages.Download hay-test-1page_cropped.pdfPage 1Every Docu",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "width": 612,
+     "height": 792
+    }
+   }
+  ]
+ },
+ {
+  "test": "extract-negative",
+  "ready": 1,
+  "pages": 1
+ },
+ {
+  "test": "currency",
+  "sels": [
+   {
+    "id": "pricing-currency",
+    "n": 15
+   },
+   {
+    "id": "footer-currency",
+    "n": 15
+   }
+  ],
+  "optsCount": 15,
+  "opts": [
+   "USD",
+   "INR",
+   "EUR",
+   "GBP",
+   "CAD",
+   "AUD"
+  ],
+  "usd": {
+   "price": [
+    "₹899",
+    "₹2,388",
+    "₹1,489",
+    "₹74",
+    "₹899",
+    "₹0"
+   ],
+   "checkout": "INR base"
+  },
+  "footerCur": [
+   {
+    "n": 15,
+    "opts": [
+     "USD",
+     "INR",
+     "EUR",
+     "GBP",
+     "CAD"
+    ]
+   }
+  ]
+ }
+]

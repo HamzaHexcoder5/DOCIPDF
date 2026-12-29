@@ -1,0 +1,56 @@
+[
+ {
+  "test": "dna-passport",
+  "downloads": 1,
+  "pages": 1,
+  "name": "Document_DNA_Passport_DNA-MX35FEQJ.pdf",
+  "size": 2270
+ },
+ {
+  "test": "layout-memory",
+  "buttons": [
+   "Choose File",
+   "Try Sample PDF",
+   "Choose File",
+   "Try Sample PDF"
+  ],
+  "inputs": 2,
+  "afterUploadText": "Sign InGet StartedReference Layout VerificationLayout MemorySave an approved PDF layout as a reference benchmark, then upload newer revisions to ch"
+ },
+ {
+  "test": "human-review",
+  "toast": null,
+  "alert": null,
+  "body": "Sign InGet StartedSpecialist VerificationHuman Document Review ServiceSubmit complex formatting, legal layout, or critical PDF "
+ },
+ {
+  "test": "long-filename",
+  "found": false,
+  "w": null,
+  "sw": 1440,
+  "iw": 1440,
+  "overflowHidden": null
+ },
+ {
+  "test": "toast-dismiss",
+  "before": 0,
+  "after": 0,
+  "text": null
+ },
+ {
+  "test": "checkout-guest",
+  "btns": [
+   {
+    "t": "Cancel",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "t": "Sign In to Confirm",
+    "disabled": false,
+    "visible": true
+   }
+  ],
+  "text": "Verify & Confirm CheckoutPlease review your server-validated checkout amount. Credits or subscriptions activate only after payment verification.Pay as You GoOne-time payment · No recurring subscriptionGrants +10 document-processing creditsCheckout Total: ₹99 INRPlease sign in with your verified Goog"
+ }
+]

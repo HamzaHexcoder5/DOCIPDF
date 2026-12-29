@@ -1,0 +1,142 @@
+[
+ {
+  "case": "hero-gap-desktop",
+  "px": 197
+ },
+ {
+  "case": "hero-gap-mobile",
+  "px": 64
+ },
+ {
+  "case": "studio-bar",
+  "positions": [
+   {
+    "x": 800,
+    "y": 160,
+    "w": 80,
+    "h": 112
+   },
+   {
+    "x": 982,
+    "y": 160,
+    "w": 80,
+    "h": 112
+   },
+   {
+    "x": 1183,
+    "y": 160,
+    "w": 80,
+    "h": 112
+   },
+   {
+    "x": 747,
+    "y": 160,
+    "w": 80,
+    "h": 112
+   }
+  ]
+ },
+ {
+  "case": "dna-gap",
+  "px": 202
+ },
+ {
+  "case": "tools-blobs",
+  "w": 1320,
+  "count": 3,
+  "text": {
+   "x": 44,
+   "y": 152,
+   "w": 672,
+   "h": 48
+  }
+ },
+ {
+  "case": "tools-blobs",
+  "w": 1920,
+  "count": 2,
+  "text": {
+   "x": 344,
+   "y": 152,
+   "w": 672,
+   "h": 48
+  }
+ },
+ {
+  "case": "tools-blobs",
+  "w": 768,
+  "count": 3,
+  "text": {
+   "x": 24,
+   "y": 152,
+   "w": 672,
+   "h": 48
+  }
+ },
+ {
+  "case": "loading-placeholder",
+  "ph": {
+   "x": 80,
+   "y": 64,
+   "w": 1280,
+   "h": 214,
+   "hasSpinner": false
+  }
+ },
+ {
+  "case": "currency-bar",
+  "card": {
+   "x": 809,
+   "y": 132,
+   "w": 527,
+   "h": 68
+  },
+  "sel": {
+   "x": 983,
+   "y": 149,
+   "w": 76,
+   "h": 34
+  },
+  "emptyRight": 277,
+  "cardPad": "16px"
+ },
+ {
+  "case": "table-headers",
+  "x": 105,
+  "y": 276,
+  "w": 1230,
+  "h": 45,
+  "cells": [
+   {
+    "t": "Plan",
+    "fs": "12px",
+    "fw": "600",
+    "color": "rgb(93, 75, 97)"
+   },
+   {
+    "t": "Price",
+    "fs": "12px",
+    "fw": "600",
+    "color": "rgb(93, 75, 97)"
+   },
+   {
+    "t": "Document Credits",
+    "fs": "12px",
+    "fw": "600",
+    "color": "rgb(93, 75, 97)"
+   },
+   {
+    "t": "Subscription Validity",
+    "fs": "12px",
+    "fw": "600",
+    "color": "rgb(93, 75, 97)"
+   },
+   {
+    "t": "Billing Structure",
+    "fs": "12px",
+    "fw": "600",
+    "color": "rgb(93, 75, 97)"
+   }
+  ]
+ }
+]
