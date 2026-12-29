@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered DociPDF user profile, credit balance, and Business subscription lifecycle.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "plan": { "type": "string", "enum": ["free", "business", "business_monthly", "business_yearly"] },
+        "freeCreditsTotal": { "type": "integer" },
+        "freeJobsUsed": { "type": "integer" },
+        "paidCreditsBalance": { "type": "integer" },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "active", "cancelled", "expired"] },
+        "subscriptionActivatedAt": { "type": "string", "maxLength": 64 },
+        "subscriptionExpiresAt": { "type": "string", "maxLength": 64 },
+        "subscriptionAutoRenew": { "type": "boolean" },
+        "preferredCurrency": { "type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ta", "hi", "es", "fr", "de", "pt", "ar", "ja"] },
+        "latestPaymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "plan", "freeJobsUsed", "preferredCurrency", "latestPaymentId", "createdAt", "updatedAt"]
+    },
+    "ProcessingJob": {
+      "title": "ProcessingJob",
+      "description": "Record of a PDF processing job executed by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toolName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "originalSize": { "type": "integer" },
+        "outputSize": { "type": "integer" },
+        "status": { "type": "string", "enum": ["completed", "failed"] },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "toolId", "toolName", "fileName", "originalSize", "outputSize", "status", "summary", "createdAt"]
+    },
+    "RepairPassport": {
+      "title": "RepairPassport",
+      "description": "Saved Document DNA diagnosis and repair verification passport.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "pageCount": { "type": "integer" },
+        "integrityScore": { "type": "integer" },
+        "scoreExplanation": { "type": "string", "maxLength": 1000 },
+        "detectedIssuesCount": { "type": "integer" },
+        "verifiedFixesCount": { "type": "integer" },
+        "unresolvedCount": { "type": "integer" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "reportId", "fileName", "pageCount", "integrityScore", "scoreExplanation", "detectedIssuesCount", "verifiedFixesCount", "unresolvedCount", "summary", "createdAt"]
+    },
+    "LayoutMemory": {
+      "title": "LayoutMemory",
+      "description": "Saved reference document layout signature for comparison.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "pageCount": { "type": "integer" },
+        "pageDimensions": { "type": "string", "maxLength": 120 },
+        "fonts": { "type": "array" },
+        "headings": { "type": "array" },
+        "tableCount": { "type": "integer" },
+        "marginsSummary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "fileName", "pageCount", "pageDimensions", "fonts", "headings", "tableCount", "marginsSummary", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review entry (public fields only, no email PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "toolName": { "type": "string", "maxLength": 120 },
+        "publicConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminResponse": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "displayName", "rating", "title", "comment", "toolName", "publicConsent", "status", "adminResponse", "createdAt"]
+    },
+    "ReviewContact": {
+      "title": "ReviewContact",
+      "description": "Isolated private email address associated with a submitted review.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "email", "createdAt"]
+    },
+    "CustomerRequest": {
+      "title": "CustomerRequest",
+      "description": "Customer requirement, support enquiry, or custom PDF request.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Custom PDF requirement",
+            "Document repair request",
+            "Technical support",
+            "Feature suggestion",
+            "Business enquiry",
+            "Payment issue",
+            "Refund request",
+            "General question"
+          ]
+        },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "requirement": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "relatedTool": { "type": "string", "maxLength": 120 },
+        "priority": { "type": "string", "enum": ["Low", "Normal", "High", "Urgent"] },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Under Review", "In Progress", "Waiting for Customer", "Completed", "Rejected"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "excelSynced": { "type": "boolean" },
+        "emailSent": { "type": "boolean" },
+        "syncDetails": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requestId", "userId", "customerName", "customerEmail", "country", "category",
+        "subject", "requirement", "relatedTool", "priority", "attachmentName",
+        "status", "adminNotes", "excelSynced", "emailSent", "syncDetails", "createdAt", "updatedAt"
+      ]
+    },
+    "HumanReviewOrder": {
+      "title": "HumanReviewOrder",
+      "description": "Paid human document review service order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "instructions": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "priceInr": { "type": "number" },
+        "priceUsd": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "displayAmount": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Confirmed"] },
+        "reviewStatus": { "type": "string", "enum": ["Submitted", "Assigned", "In Review", "Completed"] },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "completedSummary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId", "userId", "customerName", "customerEmail", "fileName", "instructions",
+        "priceUsd", "currency", "displayAmount", "paymentStatus", "reviewStatus",
+        "adminNotes", "completedSummary", "createdAt", "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Server-verified manual one-time credit, repair add-on, or timed plan payment record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["simple_repair", "advanced_repair", "document_dna_passport", "human_review", "business_plan", "pay_as_you_go", "business_monthly", "business_yearly"] },
+        "itemName": { "type": "string", "maxLength": 120 },
+        "amountUsd": { "type": "number" },
+        "amountInr": { "type": "number" },
+        "creditsGranted": { "type": "integer" },
+        "validityLabel": { "type": "string", "maxLength": 120 },
+        "verificationSignature": { "type": "string", "maxLength": 128 },
+        "checkoutId": { "type": "string", "maxLength": 128 },
+        "failureReason": { "type": "string", "maxLength": 300 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "displayAmount": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Failed", "Cancelled", "Refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "itemType", "itemName", "amountUsd", "currency", "displayAmount", "status", "createdAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Configurable business notification settings.",
+      "type": "object",
+      "properties": {
+        "businessOwnerEmail": { "type": "string", "maxLength": 200 },
+        "autoNotifyCustomer": { "type": "boolean" },
+        "excelWorkbookName": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessOwnerEmail", "autoNotifyCustomer", "excelWorkbookName", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Configurable file-size capacity, validity windows, and enabled languages.",
+      "type": "object",
+      "properties": {
+        "freeStarterCredits": { "type": "integer" },
+        "standardMaxFileSizeMb": { "type": "integer" },
+        "businessMaxFileSizeMb": { "type": "integer" },
+        "monthlyValidityDays": { "type": "integer" },
+        "yearlyValidityDays": { "type": "integer" },
+        "enabledLanguages": { "type": "array" },
+        "maintenanceNotice": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["freeStarterCredits", "standardMaxFileSizeMb", "businessMaxFileSizeMb", "monthlyValidityDays", "yearlyValidityDays", "enabledLanguages", "maintenanceNotice", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable log of sensitive administrative actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin role assignment marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and usage limits."
+    },
+    "/processing_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ProcessingJob" },
+      "description": "Per-user PDF processing history."
+    },
+    "/repair_passports/{passportId}": {
+      "schema": { "$ref": "#/entities/RepairPassport" },
+      "description": "Per-user saved Document DNA Repair Passports."
+    },
+    "/layout_memories/{layoutId}": {
+      "schema": { "$ref": "#/entities/LayoutMemory" },
+      "description": "Per-user saved Layout Memory reference signatures."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews with moderation status."
+    },
+    "/review_contacts/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewContact" },
+      "description": "Admin-only private email contact for reviews."
+    },
+    "/customer_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomerRequest" },
+      "description": "Customer requirements and custom requests."
+    },
+    "/human_review_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/HumanReviewOrder" },
+      "description": "Paid human review orders."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "User payment history."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Admin notification, integration, and platform configuration settings."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable admin audit trail."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin allowlist."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DociPDF",
+  "description": "Every Document. Perfectly Prepared. Global AI-powered PDF tools, Document DNA diagnosis and repair, Privacy Radar, and intelligent document quality verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
