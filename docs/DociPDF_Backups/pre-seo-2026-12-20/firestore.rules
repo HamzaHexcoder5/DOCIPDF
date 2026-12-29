@@ -1,0 +1,660 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'shreyaravikumar29@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprints
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'plan', 'freeJobsUsed', 'preferredCurrency', 'latestPaymentId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'plan', 'freeCreditsTotal', 'freeJobsUsed', 'paidCreditsBalance', 'pageAllowance', 'subscriptionCredits', 'subscriptionCreditsTotal', 'exclusiveUses', 'subscriptionStatus', 'subscriptionActivatedAt', 'subscriptionExpiresAt', 'subscriptionAutoRenew', 'preferredCurrency', 'preferredLanguage', 'latestPaymentId', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.plan in ['free', 'business', 'business_monthly', 'business_yearly']
+        && (!('freeCreditsTotal' in data) || (data.freeCreditsTotal is int && data.freeCreditsTotal >= 0 && data.freeCreditsTotal <= 10000))
+        && data.freeJobsUsed is int && data.freeJobsUsed >= 0 && data.freeJobsUsed <= 100000
+        && (!('paidCreditsBalance' in data) || (data.paidCreditsBalance is int && data.paidCreditsBalance >= 0 && data.paidCreditsBalance <= 1000000))
+        && (!('pageAllowance' in data) || (data.pageAllowance is int && data.pageAllowance >= 0 && data.pageAllowance <= 1000000))
+        && (!('subscriptionCredits' in data) || (data.subscriptionCredits is int && data.subscriptionCredits >= 0 && data.subscriptionCredits <= 1000000))
+        && (!('subscriptionCreditsTotal' in data) || (data.subscriptionCreditsTotal is int && data.subscriptionCreditsTotal >= 0 && data.subscriptionCreditsTotal <= 1000000))
+        && (!('exclusiveUses' in data) || (data.exclusiveUses is map && data.exclusiveUses.size() <= 20))
+        && (!('subscriptionStatus' in data) || (data.subscriptionStatus in ['none', 'active', 'cancelled', 'expired']))
+        && (!('subscriptionActivatedAt' in data) || (data.subscriptionActivatedAt is string && data.subscriptionActivatedAt.size() <= 64))
+        && (!('subscriptionExpiresAt' in data) || (data.subscriptionExpiresAt is string && data.subscriptionExpiresAt.size() <= 64))
+        && (!('subscriptionAutoRenew' in data) || (data.subscriptionAutoRenew is bool))
+        && data.preferredCurrency is string && data.preferredCurrency.size() == 3 && data.preferredCurrency.matches('^[A-Z]{3}$')
+        && (!('preferredLanguage' in data) || (data.preferredLanguage in ['en', 'ta', 'hi', 'es', 'fr', 'de', 'pt', 'ar', 'ja']))
+        && data.latestPaymentId is string && data.latestPaymentId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Exclusive Intelligence remaining-use counters: the owner may only ever
+    // spend them (one confirmed payment unlocks exactly one operation).
+    function exclusiveUsesNotIncreased(inc, exc) {
+      return inc.keys().hasOnly(['privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'human_document_review'])
+        && inc.keys().hasAll(exc.keys())
+        && inc.size() <= 5
+        && inc.get('privacy_radar', 0) <= exc.get('privacy_radar', 0)
+        && inc.get('layout_memory', 0) <= exc.get('layout_memory', 0)
+        && inc.get('trust_checker', 0) <= exc.get('trust_checker', 0)
+        && inc.get('signature_checker', 0) <= exc.get('signature_checker', 0)
+        && inc.get('human_document_review', 0) <= exc.get('human_document_review', 0);
+    }
+
+    // True when an exclusive-uses map grants nothing (legacy account backfill).
+    function exclusiveUsesEmptyOrZero(m) {
+      return m.keys().hasOnly(['privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'human_document_review'])
+        && m.size() <= 5
+        && m.get('privacy_radar', 0) == 0
+        && m.get('layout_memory', 0) == 0
+        && m.get('trust_checker', 0) == 0
+        && m.get('signature_checker', 0) == 0
+        && m.get('human_document_review', 0) == 0;
+    }
+
+    // Exactly one exclusive use was granted (one confirmed payment = one use).
+    function exclusiveUsesIncreasedByOne(inc, exc) {
+      return inc.keys().hasOnly(['privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'human_document_review'])
+        && inc.keys().hasAll(exc.keys())
+        && inc.size() <= 5
+        && inc.get('privacy_radar', 0) >= exc.get('privacy_radar', 0)
+        && inc.get('privacy_radar', 0) <= exc.get('privacy_radar', 0) + 1
+        && inc.get('layout_memory', 0) >= exc.get('layout_memory', 0)
+        && inc.get('layout_memory', 0) <= exc.get('layout_memory', 0) + 1
+        && inc.get('trust_checker', 0) >= exc.get('trust_checker', 0)
+        && inc.get('trust_checker', 0) <= exc.get('trust_checker', 0) + 1
+        && inc.get('signature_checker', 0) >= exc.get('signature_checker', 0)
+        && inc.get('signature_checker', 0) <= exc.get('signature_checker', 0) + 1
+        && inc.get('human_document_review', 0) >= exc.get('human_document_review', 0)
+        && inc.get('human_document_review', 0) <= exc.get('human_document_review', 0) + 1
+        && (inc.get('privacy_radar', 0) - exc.get('privacy_radar', 0)
+          + inc.get('layout_memory', 0) - exc.get('layout_memory', 0)
+          + inc.get('trust_checker', 0) - exc.get('trust_checker', 0)
+          + inc.get('signature_checker', 0) - exc.get('signature_checker', 0)
+          + inc.get('human_document_review', 0) - exc.get('human_document_review', 0)) == 1;
+    }
+
+    function isValidProcessingJob(data, jobId) {
+      return data.keys().hasAll(['id', 'userId', 'toolId', 'toolName', 'fileName', 'originalSize', 'outputSize', 'status', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'toolId', 'toolName', 'fileName', 'originalSize', 'outputSize', 'status', 'summary', 'createdAt'])
+        && data.id == jobId
+        && data.userId is string && data.userId == request.auth.uid
+        && data.toolId is string && data.toolId.size() >= 1 && data.toolId.size() <= 80
+        && data.toolName is string && data.toolName.size() >= 1 && data.toolName.size() <= 120
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.originalSize is int && data.originalSize >= 0 && data.originalSize <= 500000000
+        && data.outputSize is int && data.outputSize >= 0 && data.outputSize <= 500000000
+        && data.status in ['completed', 'failed']
+        && data.summary is string && data.summary.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRepairPassport(data, passportId) {
+      return data.keys().hasAll(['id', 'userId', 'reportId', 'fileName', 'pageCount', 'integrityScore', 'scoreExplanation', 'detectedIssuesCount', 'verifiedFixesCount', 'unresolvedCount', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'reportId', 'fileName', 'pageCount', 'integrityScore', 'scoreExplanation', 'detectedIssuesCount', 'verifiedFixesCount', 'unresolvedCount', 'summary', 'createdAt'])
+        && data.id == passportId
+        && data.userId is string && data.userId == request.auth.uid
+        && data.reportId is string && data.reportId.size() >= 1 && data.reportId.size() <= 64
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 10000
+        && data.integrityScore is int && data.integrityScore >= 0 && data.integrityScore <= 100
+        && data.scoreExplanation is string && data.scoreExplanation.size() <= 1000
+        && data.detectedIssuesCount is int && data.detectedIssuesCount >= 0 && data.detectedIssuesCount <= 1000
+        && data.verifiedFixesCount is int && data.verifiedFixesCount >= 0 && data.verifiedFixesCount <= 1000
+        && data.unresolvedCount is int && data.unresolvedCount >= 0 && data.unresolvedCount <= 1000
+        && data.summary is string && data.summary.size() <= 2000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLayoutMemory(data, layoutId) {
+      return data.keys().hasAll(['id', 'userId', 'name', 'fileName', 'pageCount', 'pageDimensions', 'fonts', 'headings', 'tableCount', 'marginsSummary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'name', 'fileName', 'pageCount', 'pageDimensions', 'fonts', 'headings', 'tableCount', 'marginsSummary', 'createdAt'])
+        && data.id == layoutId
+        && data.userId is string && data.userId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 10000
+        && data.pageDimensions is string && data.pageDimensions.size() <= 120
+        && data.fonts is list && data.fonts.size() <= 25 && (data.fonts.size() == 0 || data.fonts[0] is string)
+        && data.headings is list && data.headings.size() <= 40 && (data.headings.size() == 0 || data.headings[0] is string)
+        && data.tableCount is int && data.tableCount >= 0 && data.tableCount <= 5000
+        && data.marginsSummary is string && data.marginsSummary.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data, reviewId) {
+      return data.keys().hasAll(['id', 'displayName', 'rating', 'title', 'comment', 'toolName', 'publicConsent', 'status', 'adminResponse', 'createdAt'])
+        && data.keys().hasOnly(['id', 'displayName', 'rating', 'title', 'comment', 'toolName', 'publicConsent', 'status', 'adminResponse', 'createdAt'])
+        && data.id == reviewId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 1500
+        && data.toolName is string && data.toolName.size() <= 120
+        && data.publicConsent is bool
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.adminResponse is string && data.adminResponse.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReviewContact(data, reviewId) {
+      return data.keys().hasAll(['reviewId', 'email', 'createdAt'])
+        && data.keys().hasOnly(['reviewId', 'email', 'createdAt'])
+        && data.reviewId == reviewId
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCustomerRequest(data, requestId) {
+      return data.keys().hasAll(['requestId', 'userId', 'customerName', 'customerEmail', 'country', 'category', 'subject', 'requirement', 'relatedTool', 'priority', 'attachmentName', 'status', 'adminNotes', 'excelSynced', 'emailSent', 'syncDetails', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['requestId', 'userId', 'customerName', 'customerEmail', 'country', 'category', 'subject', 'requirement', 'relatedTool', 'priority', 'attachmentName', 'status', 'adminNotes', 'excelSynced', 'emailSent', 'syncDetails', 'createdAt', 'updatedAt'])
+        && data.requestId == requestId
+        && data.userId is string && data.userId.size() <= 128
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 200
+        && data.country is string && data.country.size() >= 1 && data.country.size() <= 100
+        && data.category in ['Custom PDF requirement', 'Document repair request', 'Technical support', 'Feature suggestion', 'Business enquiry', 'Payment issue', 'Refund request', 'General question']
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 200
+        && data.requirement is string && data.requirement.size() >= 5 && data.requirement.size() <= 4000
+        && data.relatedTool is string && data.relatedTool.size() <= 120
+        && data.priority in ['Low', 'Normal', 'High', 'Urgent']
+        && data.attachmentName is string && data.attachmentName.size() <= 255
+        && data.status in ['New', 'Under Review', 'In Progress', 'Waiting for Customer', 'Completed', 'Rejected']
+        && data.adminNotes is string && data.adminNotes.size() <= 2000
+        && data.excelSynced is bool
+        && data.emailSent is bool
+        && data.syncDetails is string && data.syncDetails.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHumanReviewOrder(data, orderId) {
+      return data.keys().hasAll(['orderId', 'userId', 'customerName', 'customerEmail', 'fileName', 'instructions', 'priceUsd', 'currency', 'displayAmount', 'paymentStatus', 'reviewStatus', 'adminNotes', 'completedSummary', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'userId', 'customerName', 'customerEmail', 'fileName', 'instructions', 'priceInr', 'priceUsd', 'currency', 'displayAmount', 'paymentStatus', 'reviewStatus', 'adminNotes', 'completedSummary', 'createdAt', 'updatedAt'])
+        && data.orderId == orderId
+        && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 200
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.instructions is string && data.instructions.size() >= 5 && data.instructions.size() <= 3000
+        && (!('priceInr' in data) || (data.priceInr is number && data.priceInr >= 0 && data.priceInr <= 1000000))
+        && data.priceUsd is number && data.priceUsd >= 0 && data.priceUsd <= 10000
+        && data.currency is string && data.currency.size() == 3 && data.currency.matches('^[A-Z]{3}$')
+        && data.displayAmount is string && data.displayAmount.size() <= 40
+        && data.paymentStatus in ['Pending', 'Confirmed']
+        && data.reviewStatus in ['Submitted', 'Assigned', 'In Review', 'Completed']
+        && data.adminNotes is string && data.adminNotes.size() <= 2000
+        && data.completedSummary is string && data.completedSummary.size() <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaymentRecord(data, paymentId) {
+      return data.keys().hasAll(['id', 'userId', 'itemType', 'itemName', 'amountUsd', 'currency', 'displayAmount', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'itemType', 'itemName', 'amountUsd', 'amountInr', 'creditsGranted', 'pagesGranted', 'exclusiveUsesGranted', 'validityLabel', 'verificationSignature', 'checkoutId', 'failureReason', 'currency', 'displayAmount', 'status', 'createdAt'])
+        && data.id == paymentId
+        && isValidId(data.userId)
+        && data.itemType in ['simple_repair', 'advanced_repair', 'document_dna_passport', 'human_review', 'document_rescue', 'privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'business_plan', 'pay_as_you_go', 'business_monthly', 'business_yearly']
+        && data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 120
+        && data.amountUsd is number && data.amountUsd >= 0 && data.amountUsd <= 10000
+        && (!('amountInr' in data) || (data.amountInr is number && data.amountInr >= 0 && data.amountInr <= 1000000))
+        && (!('creditsGranted' in data) || (data.creditsGranted is int && data.creditsGranted >= 0 && data.creditsGranted <= 1000000))
+        && (!('pagesGranted' in data) || (data.pagesGranted is int && data.pagesGranted >= 0 && data.pagesGranted <= 1000000))
+        && (!('exclusiveUsesGranted' in data) || (data.exclusiveUsesGranted is int && data.exclusiveUsesGranted >= 0 && data.exclusiveUsesGranted <= 100))
+        && (!('validityLabel' in data) || (data.validityLabel is string && data.validityLabel.size() >= 1 && data.validityLabel.size() <= 120))
+        && (!('verificationSignature' in data) || (data.verificationSignature is string && data.verificationSignature.size() <= 128))
+        && (!('checkoutId' in data) || (data.checkoutId is string && data.checkoutId.size() <= 128))
+        && (!('failureReason' in data) || (data.failureReason is string && data.failureReason.size() <= 300))
+        && data.currency is string && data.currency.size() == 3
+        && data.displayAmount is string && data.displayAmount.size() <= 40
+        && data.status in ['Pending', 'Confirmed', 'Failed', 'Cancelled', 'Refunded']
+        && data.createdAt is timestamp;
+    }
+
+    // Prices are admin-managed (server-authoritative), so the rules only bound
+    // them instead of pinning exact amounts. The server signs every confirmed
+    // receipt; the signature is what makes a payment trustworthy.
+    function isExpectedCatalogPrice(data) {
+      return data.itemType in ['simple_repair', 'advanced_repair', 'document_dna_passport', 'human_review', 'document_rescue', 'privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'business_plan', 'pay_as_you_go', 'business_monthly', 'business_yearly']
+        && (!('amountInr' in data) || (data.amountInr is number && data.amountInr >= 0 && data.amountInr <= 1000000));
+    }
+
+    function isExpectedPaymentPricing(data) {
+      return isExpectedCatalogPrice(data)
+        && (!('creditsGranted' in data) || (data.creditsGranted is int && data.creditsGranted >= 0 && data.creditsGranted <= 1000000))
+        && (!('pagesGranted' in data) || (data.pagesGranted is int && data.pagesGranted >= 0 && data.pagesGranted <= 1000000))
+        && (!('exclusiveUsesGranted' in data) || (data.exclusiveUsesGranted is int && data.exclusiveUsesGranted >= 0 && data.exclusiveUsesGranted <= 100))
+        // Page-based Pay-as-you-go always grants at least one page; every other
+        // item grants credits, uses or nothing at all (one-off services).
+        && ((data.itemType == 'pay_as_you_go' && data.get('pagesGranted', 0) >= 1) || data.itemType != 'pay_as_you_go');
+    }
+
+    function isValidCreditTransaction(data, txId) {
+      return data.keys().hasAll(['id', 'userId', 'toolId', 'toolName', 'source', 'creditsCharged', 'pagesCharged', 'reason', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'toolId', 'toolName', 'source', 'creditsCharged', 'pagesCharged', 'reason', 'status', 'jobId', 'createdAt'])
+        && data.id == txId
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.toolId is string && data.toolId.size() >= 1 && data.toolId.size() <= 80
+        && data.toolName is string && data.toolName.size() >= 1 && data.toolName.size() <= 120
+        && data.source in ['free', 'subscription', 'page_allowance', 'exclusive', 'admin', 'none']
+        && data.creditsCharged is int && data.creditsCharged >= 0 && data.creditsCharged <= 10000
+        && data.pagesCharged is int && data.pagesCharged >= 0 && data.pagesCharged <= 1000000
+        && data.reason is string && data.reason.size() <= 300
+        && data.status in ['charged', 'skipped_failed', 'skipped_admin', 'skipped_subscription', 'skipped_included']
+        && (!('jobId' in data) || (data.jobId is string && data.jobId.size() <= 128))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminSettings(data) {      return data.keys().hasAll(['businessOwnerEmail', 'autoNotifyCustomer', 'excelWorkbookName', 'updatedAt'])
+        && data.keys().hasOnly(['businessOwnerEmail', 'autoNotifyCustomer', 'excelWorkbookName', 'updatedAt'])
+        && data.businessOwnerEmail is string && data.businessOwnerEmail.size() <= 200
+        && data.autoNotifyCustomer is bool
+        && data.excelWorkbookName is string && data.excelWorkbookName.size() >= 1 && data.excelWorkbookName.size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasAll(['freeStarterCredits', 'standardMaxFileSizeMb', 'businessMaxFileSizeMb', 'monthlyValidityDays', 'yearlyValidityDays', 'maintenanceNotice', 'updatedAt'])
+        && data.keys().hasOnly(['freeStarterCredits', 'standardMaxFileSizeMb', 'businessMaxFileSizeMb', 'monthlyValidityDays', 'yearlyValidityDays', 'enabledLanguages', 'maintenanceNotice', 'updatedAt'])
+        && data.freeStarterCredits is int && data.freeStarterCredits >= 0 && data.freeStarterCredits <= 10000
+        && data.standardMaxFileSizeMb is int && data.standardMaxFileSizeMb >= 5 && data.standardMaxFileSizeMb <= 500
+        && data.businessMaxFileSizeMb is int && data.businessMaxFileSizeMb >= 10 && data.businessMaxFileSizeMb <= 500
+        && data.monthlyValidityDays is int && data.monthlyValidityDays >= 1 && data.monthlyValidityDays <= 365
+        && data.yearlyValidityDays is int && data.yearlyValidityDays >= 1 && data.yearlyValidityDays <= 1095
+        && (!('enabledLanguages' in data) || (data.enabledLanguages is list && data.enabledLanguages.size() >= 1 && data.enabledLanguages.size() <= 20 && data.enabledLanguages[0] is string))
+        && data.maintenanceNotice is string && data.maintenanceNotice.size() <= 300
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminAuditLog(data, logId) {
+      return data.keys().hasAll(['id', 'adminUid', 'adminEmail', 'action', 'targetType', 'targetId', 'details', 'createdAt'])
+        && data.keys().hasOnly(['id', 'adminUid', 'adminEmail', 'action', 'targetType', 'targetId', 'details', 'createdAt'])
+        && data.id == logId
+        && data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128
+        && data.adminEmail is string && data.adminEmail.size() >= 3 && data.adminEmail.size() <= 200
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 80
+        && data.targetType is string && data.targetType.size() >= 2 && data.targetType.size() <= 60
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128
+        && data.details is string && data.details.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    // Collection Rules
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().keys().hasAll(['freeCreditsTotal', 'paidCreditsBalance', 'subscriptionStatus', 'subscriptionActivatedAt', 'subscriptionExpiresAt', 'subscriptionAutoRenew'])
+        && incoming().plan == 'free'
+        && incoming().freeCreditsTotal >= 0 && incoming().freeCreditsTotal <= 10000
+        && incoming().freeJobsUsed == 0
+        && incoming().paidCreditsBalance == 0
+        && (!('pageAllowance' in incoming()) || incoming().pageAllowance == 0)
+        && (!('subscriptionCredits' in incoming()) || incoming().subscriptionCredits == 0)
+        && (!('subscriptionCreditsTotal' in incoming()) || incoming().subscriptionCreditsTotal == 0)
+        && (!('exclusiveUses' in incoming()) || exclusiveUsesEmptyOrZero(incoming().exclusiveUses))
+        && incoming().subscriptionStatus == 'none'
+        && incoming().subscriptionActivatedAt == ''
+        && incoming().subscriptionExpiresAt == ''
+        && incoming().subscriptionAutoRenew == false
+        && incoming().latestPaymentId == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId) && (
+              // Profile, currency, language, or job credit consumption (never increases paidCreditsBalance)
+              (incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'freeJobsUsed', 'paidCreditsBalance', 'preferredCurrency', 'preferredLanguage', 'updatedAt'])
+                && incoming().plan == existing().plan
+                && incoming().latestPaymentId == existing().latestPaymentId
+                && (
+                  (!('paidCreditsBalance' in existing()) && (!('paidCreditsBalance' in incoming()) || incoming().paidCreditsBalance == 0)) ||
+                  ('paidCreditsBalance' in existing() && incoming().paidCreditsBalance <= existing().paidCreditsBalance)
+                )) ||
+              // Successful run: subscription credits, free credits, page allowance and
+              // exclusive uses may only ever move in the platform's favour.
+              (incoming().diff(existing()).affectedKeys().hasOnly(['freeJobsUsed', 'paidCreditsBalance', 'pageAllowance', 'subscriptionCredits', 'exclusiveUses', 'updatedAt'])
+                && incoming().freeJobsUsed >= existing().freeJobsUsed
+                && (!('paidCreditsBalance' in existing())
+                  ? (!('paidCreditsBalance' in incoming()) || incoming().paidCreditsBalance == 0)
+                  : (('paidCreditsBalance' in incoming()) && incoming().paidCreditsBalance <= existing().paidCreditsBalance))
+                && (!('pageAllowance' in existing())
+                  ? (!('pageAllowance' in incoming()) || incoming().pageAllowance == 0)
+                  : (('pageAllowance' in incoming()) && incoming().pageAllowance <= existing().pageAllowance))
+                && (!('subscriptionCredits' in existing())
+                  ? (!('subscriptionCredits' in incoming()) || incoming().subscriptionCredits == 0)
+                  : (('subscriptionCredits' in incoming()) && incoming().subscriptionCredits <= existing().subscriptionCredits))
+                && (!('exclusiveUses' in incoming())
+                  || (!('exclusiveUses' in existing())
+                    ? exclusiveUsesEmptyOrZero(incoming().exclusiveUses)
+                    : exclusiveUsesNotIncreased(incoming().exclusiveUses, existing().exclusiveUses)))) ||
+              // Safe one-time schema backfill on legacy accounts (adds the credit,
+              // page-allowance and exclusive-use fields at their zero values)
+              ((!('freeCreditsTotal' in existing())
+                || !('pageAllowance' in existing())
+                || !('subscriptionCredits' in existing())
+                || !('subscriptionCreditsTotal' in existing())
+                || !('exclusiveUses' in existing()))
+                && incoming().diff(existing()).affectedKeys().hasOnly(['freeCreditsTotal', 'paidCreditsBalance', 'pageAllowance', 'subscriptionCredits', 'subscriptionCreditsTotal', 'exclusiveUses', 'subscriptionStatus', 'subscriptionActivatedAt', 'subscriptionExpiresAt', 'subscriptionAutoRenew', 'preferredLanguage', 'updatedAt'])
+                && incoming().plan == existing().plan
+                && (!('freeCreditsTotal' in existing()) || incoming().freeCreditsTotal == existing().freeCreditsTotal)
+                && (!('freeCreditsTotal' in incoming()) || (incoming().freeCreditsTotal >= 0 && incoming().freeCreditsTotal <= 10000))
+                && (!('paidCreditsBalance' in incoming())
+                  || (('paidCreditsBalance' in existing())
+                    ? incoming().paidCreditsBalance == existing().paidCreditsBalance
+                    : incoming().paidCreditsBalance == 0))
+                && (!('pageAllowance' in incoming()) || incoming().pageAllowance == 0)
+                && (!('subscriptionCredits' in incoming()) || incoming().subscriptionCredits == 0)
+                && (!('subscriptionCreditsTotal' in incoming()) || incoming().subscriptionCreditsTotal == 0)
+                && (!('exclusiveUses' in incoming()) || exclusiveUsesEmptyOrZero(incoming().exclusiveUses))
+                && incoming().subscriptionStatus in ['none', 'active']) ||
+              // Verified page-based Pay-as-you-go purchase: the paid page balance
+              // (and its mirror) grows by exactly the pages the server granted.
+              (incoming().diff(existing()).affectedKeys().hasOnly(['paidCreditsBalance', 'pageAllowance', 'latestPaymentId', 'updatedAt', 'freeCreditsTotal', 'subscriptionStatus', 'subscriptionActivatedAt', 'subscriptionExpiresAt', 'subscriptionAutoRenew'])
+                && incoming().plan == existing().plan
+                && (!('freeCreditsTotal' in incoming()) || !('freeCreditsTotal' in existing()) || incoming().freeCreditsTotal == existing().freeCreditsTotal)
+                && incoming().subscriptionAutoRenew == false
+                && isValidId(incoming().latestPaymentId)
+                && incoming().latestPaymentId != existing().latestPaymentId
+                && existsAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId))
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.userId == userId
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.status == 'Confirmed'
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.itemType == 'pay_as_you_go'
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) >= 0
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) <= 1000000
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.verificationSignature.size() >= 32
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0) >= 1
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0) <= 1000000
+                && ('pageAllowance' in incoming())
+                && (('pageAllowance' in existing())
+                  ? incoming().pageAllowance == existing().pageAllowance + getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0)
+                  : incoming().pageAllowance == getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0))
+                && ('paidCreditsBalance' in incoming())
+                && (('paidCreditsBalance' in existing())
+                  ? incoming().paidCreditsBalance == existing().paidCreditsBalance + getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0)
+                  : incoming().paidCreditsBalance == getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('pagesGranted', 0))) ||
+              // Verified Exclusive Intelligence single-use purchase: exactly one use
+              // is unlocked for exactly one of the five exclusive tools.
+              (incoming().diff(existing()).affectedKeys().hasOnly(['exclusiveUses', 'latestPaymentId', 'updatedAt', 'subscriptionAutoRenew'])
+                && incoming().plan == existing().plan
+                && incoming().subscriptionAutoRenew == false
+                && isValidId(incoming().latestPaymentId)
+                && incoming().latestPaymentId != existing().latestPaymentId
+                && existsAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId))
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.userId == userId
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.status == 'Confirmed'
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.itemType in ['privacy_radar', 'layout_memory', 'trust_checker', 'signature_checker', 'human_review']
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) >= 0
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) <= 1000000
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.verificationSignature.size() >= 32
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('exclusiveUsesGranted', 0) >= 1
+                && ('exclusiveUses' in existing())
+                && ('exclusiveUses' in incoming())
+                && exclusiveUsesIncreasedByOne(incoming().exclusiveUses, existing().exclusiveUses)) ||
+              // Verified manual one-time Monthly (₹199 / 100 credits / 30 days) or
+              // Annual (₹899 / 600 credits / 365 days) activation — no auto-renewal.
+              (incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'latestPaymentId', 'subscriptionStatus', 'subscriptionActivatedAt', 'subscriptionExpiresAt', 'subscriptionAutoRenew', 'updatedAt', 'freeCreditsTotal', 'paidCreditsBalance', 'subscriptionCredits', 'subscriptionCreditsTotal'])
+                && incoming().plan in ['business_monthly', 'business_yearly']
+                && (!('freeCreditsTotal' in incoming()) || !('freeCreditsTotal' in existing()) || incoming().freeCreditsTotal == existing().freeCreditsTotal)
+                && incoming().subscriptionStatus == 'active'
+                && incoming().subscriptionAutoRenew == false
+                && incoming().subscriptionActivatedAt.size() >= 10
+                && incoming().subscriptionExpiresAt.size() >= 10
+                && (
+                  (!('paidCreditsBalance' in existing()) && (!('paidCreditsBalance' in incoming()) || incoming().paidCreditsBalance == 0)) ||
+                  ('paidCreditsBalance' in existing() && incoming().paidCreditsBalance == existing().paidCreditsBalance)
+                )
+                && isValidId(incoming().latestPaymentId)
+                && incoming().latestPaymentId != existing().latestPaymentId
+                && existsAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId))
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.userId == userId
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.status == 'Confirmed'
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.itemType == incoming().plan
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.verificationSignature.size() >= 32
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) >= 1
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.get('amountInr', 0) <= 1000000
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted >= 1
+                && getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted <= 1000000
+                // The credit pool grows by (at most) the credits this payment granted.
+                && (!('subscriptionCredits' in incoming())
+                  || (('subscriptionCredits' in existing())
+                    ? (incoming().subscriptionCredits >= existing().subscriptionCredits
+                      && incoming().subscriptionCredits <= existing().subscriptionCredits + getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted)
+                    : incoming().subscriptionCredits <= getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted))
+                && (!('subscriptionCreditsTotal' in incoming())
+                  || (('subscriptionCreditsTotal' in existing())
+                    ? (incoming().subscriptionCreditsTotal >= existing().subscriptionCreditsTotal
+                      && incoming().subscriptionCreditsTotal <= existing().subscriptionCreditsTotal + getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted)
+                    : incoming().subscriptionCreditsTotal <= getAfter(/databases/$(database)/documents/payments/$(incoming().latestPaymentId)).data.creditsGranted))) ||
+              // Subscription cancellation (stops auto-renewal while preserving expiry)
+              (existing().plan in ['business', 'business_monthly', 'business_yearly']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['subscriptionStatus', 'subscriptionAutoRenew', 'updatedAt'])
+                && incoming().plan == existing().plan
+                && incoming().subscriptionStatus == 'cancelled'
+                && incoming().subscriptionAutoRenew == false) ||
+              // Subscription expiration transition
+              (existing().plan in ['business', 'business_monthly', 'business_yearly']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'subscriptionStatus', 'subscriptionAutoRenew', 'updatedAt'])
+                && incoming().plan == 'free'
+                && incoming().subscriptionStatus == 'expired'
+                && incoming().subscriptionAutoRenew == false)
+            )
+          )
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /processing_jobs/{jobId} {
+      allow get: if isValidId(jobId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(jobId) && isSignedIn()
+        && isValidProcessingJob(incoming(), jobId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(jobId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /credit_transactions/{txId} {
+      allow get: if isValidId(txId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(txId) && isSignedIn()
+        && isValidCreditTransaction(incoming(), txId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /repair_passports/{passportId} {
+      allow get: if isValidId(passportId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(passportId) && isSignedIn()
+        && isValidRepairPassport(incoming(), passportId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(passportId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /layout_memories/{layoutId} {
+      allow get: if isValidId(layoutId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(layoutId) && isSignedIn()
+        && isValidLayoutMemory(incoming(), layoutId)
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(layoutId) && isSignedIn()
+        && isValidLayoutMemory(incoming(), layoutId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().userId == existing().userId
+        && (existing().userId == request.auth.uid || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name']);
+      allow delete: if isValidId(layoutId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && ((existing().status == 'approved' && existing().publicConsent == true) || isAdmin());
+      allow list: if (resource.data.status == 'approved' && resource.data.publicConsent == true) || isAdmin();
+      allow create: if isValidId(reviewId)
+        && isValidReview(incoming(), reviewId)
+        && incoming().status == 'pending'
+        && incoming().adminResponse == ''
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId) && isAdmin()
+        && isValidReview(incoming(), reviewId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminResponse']);
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /review_contacts/{reviewId} {
+      allow get: if isValidId(reviewId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(reviewId)
+        && isValidReviewContact(incoming(), reviewId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /customer_requests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(requestId)
+        && isValidCustomerRequest(incoming(), requestId)
+        && (incoming().userId == '' || (isSignedIn() && incoming().userId == request.auth.uid))
+        && incoming().status == 'New'
+        && incoming().adminNotes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(requestId)
+        && isValidCustomerRequest(incoming(), requestId)
+        && incoming().requestId == existing().requestId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'excelSynced', 'emailSent', 'syncDetails', 'updatedAt'])) ||
+          (isSignedIn() && existing().userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['excelSynced', 'emailSent', 'syncDetails', 'updatedAt']))
+        );
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    match /human_review_orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId) && isSignedIn()
+        && isValidHumanReviewOrder(incoming(), orderId)
+        && incoming().keys().hasAll(['priceInr'])
+        && incoming().priceInr >= 0
+        && incoming().priceInr <= 1000000
+        && incoming().userId == request.auth.uid
+        && incoming().reviewStatus == 'Submitted'
+        && incoming().adminNotes == ''
+        && incoming().completedSummary == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId) && isAdmin()
+        && isValidHumanReviewOrder(incoming(), orderId)
+        && incoming().orderId == existing().orderId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['reviewStatus', 'adminNotes', 'completedSummary', 'updatedAt']);
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(paymentId) && isSignedIn()
+        && isValidPaymentRecord(incoming(), paymentId)
+        && incoming().userId == request.auth.uid
+        && incoming().keys().hasAll(['amountInr', 'creditsGranted', 'validityLabel', 'verificationSignature'])
+        && (
+          (incoming().status == 'Confirmed' && isExpectedPaymentPricing(incoming()) && incoming().verificationSignature.size() >= 32) ||
+          (incoming().status in ['Pending', 'Failed', 'Cancelled'] && isExpectedCatalogPrice(incoming())
+            && incoming().creditsGranted == 0
+            && incoming().get('pagesGranted', 0) == 0
+            && incoming().get('exclusiveUsesGranted', 0) == 0)
+        )
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(paymentId) && isAdmin()
+        && isValidPaymentRecord(incoming(), paymentId)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'platform' || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && isAdmin()
+        && incoming().updatedAt == request.time
+        && (
+          (settingId == 'notifications' && isValidAdminSettings(incoming())) ||
+          (settingId == 'platform' && isValidPlatformSettings(incoming()))
+        );
+      allow delete: if false;
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin()
+        && isValidAdminAuditLog(incoming(), logId)
+        && incoming().adminUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

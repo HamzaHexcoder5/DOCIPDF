@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HAY PDF — PDF Trust Check: Evidence of Working</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2c1f2e; font-size: 12pt; line-height: 1.55; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #400847; margin: 0; }
+  h2 { font-size: 16pt; line-height: 1.2; margin: 18px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #E7B0DE; page-break-after: avoid; break-after: avoid; }
+  h3 { font-size: 14pt; line-height: 1.25; margin: 16px 0 6px; page-break-after: avoid; break-after: avoid; }
+  p, li, td, th { font-size: 12pt; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  strong { color: #400847; }
+  .cover { background: #400847; color: #fff; border-radius: 14px; padding: 26px 28px; margin: 0 0 6px; }
+  .cover .eyebrow { color: #E7B0DE; font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; margin: 0; }
+  .cover h1 { color: #fff; font-size: 27pt; line-height: 1.1; margin: 8px 0 0; }
+  .cover .sub { color: #f2dced; margin: 10px 0 0; font-size: 12pt; }
+  .badges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { border-radius: 999px; padding: 5px 12px; font-size: 10pt; font-weight: 700; letter-spacing: .03em; background: #FF5A0A; color: #fff; }
+  .badge.alt { background: #fff; color: #400847; }
+  .badge.green { background: #0F7A4C; }
+  .figure { margin: 10px 0 16px; page-break-inside: avoid; break-inside: avoid; }
+  .figure img { width: 100%; display: block; border: 1px solid #d9c8dc; border-radius: 8px; }
+  .figure.narrow img { width: 62mm; }
+  .figure.half-row { display: flex; gap: 12px; align-items: flex-start; }
+  .figure.half-row .item { flex: 1; }
+  .figure.half-row img { width: 100%; }
+  .cap { font-size: 10pt; color: #5D4B61; margin: 5px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 6px; }
+  th { background: #400847; color: #fff; text-align: left; padding: 7px 9px; font-weight: 600; }
+  td { padding: 6px 9px; border-bottom: 1px solid #e7dbe8; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF8FB; }
+  tr { page-break-inside: avoid; }
+  .ok { color: #0F7A4C; font-weight: 700; }
+  .bad { color: #C83D00; font-weight: 700; }
+  .warn { color: #B45309; font-weight: 700; }
+  .note { background: #fff6f1; border-left: 4px solid #FF5A0A; padding: 9px 14px; border-radius: 5px; margin: 8px 0; }
+  .note strong { color: #C83D00; }
+  .lead { font-size: 12pt; color: #5D4B61; margin: 4px 0 0; }
+  .step-box { background: #FAF8FB; border: 1px solid #E7B0DE; border-radius: 10px; padding: 4px 18px 8px; margin: 10px 0; }
+  .foot-note { margin-top: 10px; border-top: 1px solid #E7B0DE; padding-top: 6px; font-size: 10pt; color: #5D4B61; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="eyebrow">HAY PDF · Evidence Document</p>
+  <h1>PDF Trust Check — Evidence of Working</h1>
+  <p class="sub">Proof that the tool works correctly on real signed and unsigned PDFs, shown with screenshots from the live app.</p>
+  <div class="badges">
+    <span class="badge green">All checks passed</span>
+    <span class="badge">114 engine checks</span>
+    <span class="badge alt">45 browser checks</span>
+    <span class="badge alt">6 December 2026</span>
+  </div>
+</div>
+
+<h2>1. What this tool does</h2>
+<p>PDF Trust Check tells you how much you can trust a PDF. It answers three simple questions:</p>
+<ul>
+  <li><strong>Is it signed?</strong> Does the file carry a digital signature, and is that signature still valid?</li>
+  <li><strong>Was it changed?</strong> Has anything been added or edited after it was signed?</li>
+  <li><strong>Is it hiding something?</strong> Invisible text, hidden scripts, attachments, or unusual metadata.</li>
+</ul>
+<p>The file is checked <strong>inside your browser</strong>. Nothing is uploaded to a server, so the document never leaves your device.</p>
+
+<h2>2. What each verdict means</h2>
+<div class="step-box">
+  <h3 style="color:#0F7A4C">GENUINE (green)</h3>
+  <p>The signature is valid and nothing was changed after signing. This is the exact version that was signed.</p>
+  <h3 style="color:#C83D00">MODIFIED (orange)</h3>
+  <p>A signature exists, but the file no longer matches it. Something was changed or added after signing — treat it as altered.</p>
+  <h3 style="color:#5D4B61">UNSIGNED (purple)</h3>
+  <p>No digital signature was found. The file may be fine, but nothing proves who it came from.</p>
+</div>
+
+<h2>3. How it was checked</h2>
+<ol>
+  <li>Opened the tool from the app at <strong>?page=trust-check</strong>.</li>
+  <li>Dropped each test PDF onto the page.</li>
+  <li>Read the verdict and every check, then repeated the test on desktop and on a phone.</li>
+</ol>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/01-upload.png" alt="The PDF Trust Check upload screen" />
+  <p class="cap">The tool's start screen. You just drop a PDF here — nothing is uploaded.</p>
+</div>
+
+<h2>4. What we saw, with proof</h2>
+
+<h3>4.1 &nbsp;A signed PDF shows GENUINE</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/02-genuine-verdict.png" alt="Genuine verdict banner" />
+  <p class="cap"><strong>What should happen:</strong> a valid, untouched signed file turns green and says <strong>GENUINE</strong>, with a plain-English reason underneath.</p>
+</div>
+
+<h3>4.2 &nbsp;The signature is checked two separate ways</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/03-genuine-signature.png" alt="Signature detail with digest and public-key checks" />
+  <p class="cap"><strong>What should happen:</strong> both "Content digest — Matches the signed bytes" and "Public-key signature — Cryptographically valid" are green. Both must pass for a GENUINE result.</p>
+</div>
+
+<h3>4.3 &nbsp;Every forensic check is listed in plain English</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/04-genuine-checks.png" alt="List of forensic checks" />
+  <p class="cap"><strong>What should happen:</strong> invisible text, transparency, JavaScript, attachments, revision layers and encryption are each listed with a PASS / INFO / WARN / FAIL tag.</p>
+</div>
+
+<h3>4.4 &nbsp;Each file gets a fingerprint</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/05-genuine-metadata.png" alt="Document fingerprint and metadata" />
+  <p class="cap"><strong>What should happen:</strong> a SHA-256 fingerprint is shown so the exact file can be identified later, along with its metadata.</p>
+</div>
+
+<h3 class="pb">4.5 &nbsp;A changed PDF shows MODIFIED</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/06-modified-verdict.png" alt="Modified verdict banner" />
+  <p class="cap"><strong>What should happen:</strong> a file edited after signing turns orange and says <strong>MODIFIED</strong>, so you never mistake it for genuine.</p>
+</div>
+
+<h3>4.6 &nbsp;Hidden content is caught</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/07-unsigned-checks.png" alt="Forensic checks flagging JavaScript" />
+  <p class="cap"><strong>What should happen:</strong> a file carrying JavaScript and a Launch action is flagged <strong>FAIL</strong> under "Active content", even when it has no signature.</p>
+</div>
+
+<h3>4.7 &nbsp;Damaged or locked files show a clear message, not a crash</h3>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/08-error-encrypted.png" alt="Friendly encrypted-file message" />
+  <p class="cap"><strong>What should happen:</strong> a password-protected PDF shows a simple message instead of an error or a blank screen.</p>
+</div>
+
+<h3>4.8 &nbsp;It works the same on a phone</h3>
+<div class="figure narrow">
+  <img src="TrustCheck_Evidence_Shots/09-mobile-verdict.png" alt="Verdict on a mobile screen" />
+  <p class="cap"><strong>What should happen:</strong> on a phone the verdict stays clear, and nothing overlaps or scrolls sideways.</p>
+</div>
+
+<h2>5. Where to find it in the app</h2>
+<p>PDF Trust Check is linked from the "HAY PDF Exclusive" menu, the homepage card, the footer, and the mobile menu.</p>
+<div class="figure half-row">
+  <div class="item"><img src="TrustCheck_Evidence_Shots/10-home-card.png" alt="Homepage card" /><p class="cap">Homepage card — one click to open the tool.</p></div>
+  <div class="item"><img src="TrustCheck_Evidence_Shots/11-menu.png" alt="Exclusive menu" /><p class="cap">In the "HAY PDF Exclusive" menu.</p></div>
+</div>
+
+<h2>6. The report you can download</h2>
+<p>For any file you can export a Trust Report — a single PDF with the verdict, every check and the fingerprint, ready to share or keep on file.</p>
+<div class="figure">
+  <img src="TrustCheck_Evidence_Shots/report-page-1.png" alt="First page of the downloadable Trust Report" />
+  <p class="cap"><strong>What should happen:</strong> clicking "Download Trust Report" gives a clean, well-spaced PDF that records the result.</p>
+</div>
+
+<h2 class="pb">7. Files tested and the result</h2>
+<table>
+  <tr><th>Test file</th><th>What it proves</th><th>Result</th></tr>
+  <tr><td>01 · valid signature</td><td>A real RSA signature that is intact</td><td class="ok">GENUINE</td></tr>
+  <tr><td>02 · ECDSA signature</td><td>A real ECDSA signature</td><td class="ok">GENUINE</td></tr>
+  <tr><td>03 · PAdES signature</td><td>A PAdES / CAdES signature</td><td class="ok">GENUINE</td></tr>
+  <tr><td>04 · two signatures</td><td>A countersigned document</td><td class="ok">GENUINE</td></tr>
+  <tr><td>05 · tampered</td><td>An edit made after signing</td><td class="bad">MODIFIED</td></tr>
+  <tr><td>06 · appended</td><td>Content added after signing</td><td class="bad">MODIFIED</td></tr>
+  <tr><td>07 · normal PDF</td><td>No signature at all</td><td class="warn">UNSIGNED</td></tr>
+  <tr><td>08 · hidden text</td><td>Invisible text in the page</td><td class="bad">Flagged FAIL</td></tr>
+  <tr><td>09 · JavaScript</td><td>A Launch action and scripts</td><td class="bad">Flagged FAIL</td></tr>
+  <tr><td>10 · attachment</td><td>An embedded file</td><td class="warn">Flagged INFO</td></tr>
+  <tr><td>11 · encrypted</td><td>A password-protected file</td><td>Clear message</td></tr>
+  <tr><td>12 · corrupt</td><td>A damaged file</td><td>Clear message</td></tr>
+</table>
+<p class="cap">12 purpose-made files plus several real-world PDFs from other tools were tested. No crashes occurred in any case.</p>
+
+<h2>8. Summary</h2>
+<h3>What was done</h3>
+<p>The tool was built and connected inside the app, then tested on 12 purpose-made files and real-world PDFs — 114 engine checks and 45 browser checks, all passing.</p>
+<h3>What should happen</h3>
+<p>Untouched signed files show <strong>GENUINE</strong>; files changed after signing show <strong>MODIFIED</strong>; unsigned files show <strong>UNSIGNED</strong>; and damaged or locked files show a clear message instead of an error.</p>
+
+<div class="note">
+  <strong>Important and honest:</strong> the tool proves that a document has not changed since it was signed. It does not check whether the signer's certificate is trusted by a certificate authority, because that needs an online service. The app states this clearly on screen.
+</div>
+
+<p class="foot-note">HAY PDF — PDF Trust Check · Evidence of Working · 6 December 2026<br/>
+Screenshots taken from the running app. Full test logs are included alongside this document.</p>
+
+</body>
+</html>

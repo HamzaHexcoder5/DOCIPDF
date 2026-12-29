@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HAY PDF — PDF Trust Check QA & Verification Report</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2c1f2e; margin: 0; font-size: 10.5px; line-height: 1.55; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #400847; margin: 0; }
+  h1 { font-size: 26px; line-height: 1.15; }
+  h2 { font-size: 15px; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #E7B0DE; }
+  h3 { font-size: 12px; margin: 14px 0 5px; }
+  h2, h3 { page-break-after: avoid; break-after: avoid; }
+  tr { page-break-inside: avoid; }
+  p { margin: 5px 0; }
+  .cover { background: #400847; color: #fff; border-radius: 12px; padding: 24px 26px; margin-bottom: 18px; }
+  .cover h1 { color: #fff; }
+  .cover .eyebrow { color: #E7B0DE; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+  .cover .sub { color: #f2dced; margin-top: 8px; font-size: 11.5px; }
+  .badges { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { background: #FF5A0A; color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+  .badge.alt { background: #fff; color: #400847; }
+  .badge.green { background: #0F7A4C; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 9.6px; }
+  th { background: #400847; color: #fff; text-align: left; padding: 6px 7px; font-weight: 600; }
+  td { padding: 5px 7px; border-bottom: 1px solid #e7dbe8; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF8FB; }
+  .ok { color: #0F7A4C; font-weight: 700; }
+  .bad { color: #C83D00; font-weight: 700; }
+  .warn { color: #B45309; font-weight: 700; }
+  code { font-family: Consolas, "Courier New", monospace; background: #f3eef4; padding: 1px 4px; border-radius: 3px; font-size: 9px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .card { border: 1px solid #E7B0DE; border-radius: 9px; padding: 10px; background: #FAF8FB; }
+  .card .n { font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: #400847; line-height: 1; }
+  .card .l { font-size: 9px; color: #5D4B61; margin-top: 3px; text-transform: uppercase; letter-spacing: .05em; }
+  .note { background: #fff6f1; border-left: 4px solid #FF5A0A; padding: 9px 12px; border-radius: 4px; margin: 10px 0; }
+  .note strong { color: #C83D00; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .shot { margin: 9px 0; page-break-inside: avoid; }
+  .shot img { width: 100%; border: 1px solid #d9c8dc; border-radius: 7px; display: block; }
+  .mob { width: 46mm; margin: 8px 0; page-break-inside: avoid; }
+  .mob img { width: 100%; border: 1px solid #d9c8dc; border-radius: 7px; display: block; }
+  .cap { font-size: 8.5px; color: #5D4B61; margin-top: 4px; }
+  .foot { margin-top: 20px; border-top: 1px solid #E7B0DE; padding-top: 8px; font-size: 8.8px; color: #5D4B61; }
+  .pb { page-break-before: always; }
+  .small { font-size: 9px; color: #5D4B61; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="eyebrow">HAY PDF · Quality Assurance</p>
+  <h1>PDF Trust Check — QA &amp; Verification Report</h1>
+  <p class="sub">Signature verification, tamper detection and hidden-content forensics — built, hardened and verified end to end.</p>
+  <div class="badges">
+    <span class="badge green">PASS · 114 / 114 engine assertions</span>
+    <span class="badge">45 / 45 browser tests</span>
+    <span class="badge alt">12 / 12 layout checks</span>
+    <span class="badge alt">Date: 6 Dec 2026</span>
+  </div>
+</div>
+
+<h2>1. Executive summary</h2>
+<p><strong>PDF Trust Check</strong> is implemented as a fully client-side feature. A dropped PDF is parsed in the browser, every digital signature is re-hashed and cryptographically verified, and a forensic scan reports hidden text, zero-opacity paint, JavaScript, launch actions, attachments, blank pages, revision layers and metadata trails. The result is a plain-English verdict — <strong>GENUINE</strong>, <strong>MODIFIED</strong> or <strong>UNSIGNED</strong> — plus a downloadable Trust Report PDF.</p>
+<p>All acceptance criteria were met. The engine passes <strong>114 assertions</strong>, the shipped UI passes <strong>45 browser checks</strong>, the layout passes <strong>12 viewport/overlap checks</strong>, and the page has <strong>no critical or serious accessibility violations</strong>. TypeScript strict build is clean. Seven unrelated real-world PDFs and 17 purpose-built fixtures were exercised without a single crash.</p>
+
+<div class="cards">
+  <div class="card"><div class="n">114</div><div class="l">Engine assertions</div></div>
+  <div class="card"><div class="n">45</div><div class="l">Browser UI tests</div></div>
+  <div class="card"><div class="n">12</div><div class="l">Layout &amp; a11y checks</div></div>
+  <div class="card"><div class="n">17+7</div><div class="l">Fixtures + real PDFs</div></div>
+</div>
+<p class="small">Result: <span class="ok">0 failures across all suites.</span> Every issue discovered during QA was fixed and re-verified (see §9).</p>
+
+<h2>2. What was delivered</h2>
+<h3>Core behaviour</h3>
+<ul>
+  <li><strong>Cryptographic signature checks</strong> — recomputes the SHA-1/256/384/512 digest over the signed byte ranges, then verifies the PKCS#7/CMS signature with the browser's WebCrypto API.</li>
+  <li><strong>Algorithms</strong> — RSA PKCS#1 v1.5 and ECDSA P-256/384/521; handles <code>adbe.pkcs7.detached</code>, <code>adbe.pkcs7.sha1</code> and <code>ETSI.CAdES.detached</code> (PAdES).</li>
+  <li><strong>Tamper detection</strong> — a matching digest that no longer equals the document bytes, an invalid ByteRange, or bytes appended beyond the furthest signed range all produce <strong>MODIFIED</strong>.</li>
+  <li><strong>Multi-signature documents</strong> — a countersigned file is evaluated over the <em>outermost</em> signed range, so a legitimate later signature does not create a false "modified" verdict.</li>
+  <li><strong>Forensics</strong> — invisible text (render mode 3), zero-opacity paint (<code>/ca 0</code>, <code>/CA 0</code>), JavaScript, Launch actions, OpenAction, embedded files, blank pages, incremental revision layers and XMP edit history.</li>
+  <li><strong>Signer intelligence</strong> — common name, organisation, issuer, serial, validity window, self-signed status and whether the certificate was valid at signing time.</li>
+  <li><strong>Trust Report PDF</strong> — a branded, paginated report with the verdict, every check, fingerprint and metadata.</li>
+</ul>
+<h3>Experience</h3>
+<ul>
+  <li>New route <code>?page=trust-check</code> with a hero, animated verification ribbon, file drop zone and entitlement notice, matched to the existing HAY PDF design system.</li>
+  <li>Staged progress text while analysing; persistent, plain-English error panel for unreadable files.</li>
+  <li>Registered in the desktop “HAY PDF Exclusive” menu, the mobile drawer, the footer, the homepage exclusive cards and the sitemap.</li>
+</ul>
+<div class="note"><strong>Privacy guarantee:</strong> the document is never uploaded. All parsing, hashing and signature verification run inside the browser tab; there is no document-processing API call for this tool.</div>
+
+<h2 class="pb">3. Verification method &amp; environment</h2>
+<table>
+  <tr><th>Layer</th><th>How it was tested</th><th>Tooling</th></tr>
+  <tr><td>Engine (pure TypeScript)</td><td>114 assertion-based checks over fixtures: verdicts, digest/crypto/coverage booleans, forensics, friendly errors, report text, idempotence and truncation.</td><td><code>npx tsx qa/trust/verify.mts</code></td></tr>
+  <tr><td>Browser UI</td><td>Real file uploads for every fixture and real-world PDF; verdict/error assertions, console-error capture, overflow checks, report download, menu/footer/homepage navigation, mobile drawer.</td><td><code>qa/harness/trust-ui.mjs</code> (Playwright / Edge)</td></tr>
+  <tr><td>Layout</td><td>Trust page and results at 1920, 1440, 1024, 768, 375 and 320 px: no horizontal scroll and no text painted outside the viewport.</td><td><code>qa/harness/trust-visual.mjs</code></td></tr>
+  <tr><td>Accessibility</td><td>axe-core contrast audit on all three verdict colours; full-page axe scan for critical/serious issues.</td><td><code>qa/harness/trust-a11y.mjs</code></td></tr>
+  <tr><td>Types</td><td>Full TypeScript project check.</td><td><code>npm run lint</code> → clean</td></tr>
+</table>
+<p class="small">Fixtures are reproducible: <code>python qa/trust/make_fixtures.py</code> builds real PKCS#7 signatures with the Python <code>cryptography</code> library (not mocks) and other document kinds with <code>pypdf</code> and <code>PyMuPDF</code>.</p>
+
+<h2>4. Results summary</h2>
+<table>
+  <tr><th>Suite</th><th>Checks</th><th>Passed</th><th>Failed</th><th>Status</th></tr>
+  <tr><td>Engine assertions</td><td>114</td><td>114</td><td>0</td><td class="ok">PASS</td></tr>
+  <tr><td>Browser UI</td><td>45</td><td>45</td><td>0</td><td class="ok">PASS</td></tr>
+  <tr><td>Layout / viewport</td><td>12</td><td>12</td><td>0</td><td class="ok">PASS</td></tr>
+  <tr><td>Accessibility (axe + contrast)</td><td>4</td><td>4</td><td>0</td><td class="ok">PASS</td></tr>
+  <tr><td>TypeScript build</td><td>1</td><td>1</td><td>0</td><td class="ok">PASS</td></tr>
+</table>
+
+<h2>5. Signed-document matrix</h2>
+<table>
+  <tr><th>Fixture</th><th>What it proves</th><th>Expected</th><th>Actual</th></tr>
+  <tr><td>signed-valid.pdf</td><td>Real RSA PKCS#7 signature, intact</td><td>GENUINE</td><td class="ok">GENUINE</td></tr>
+  <tr><td>signed-ecdsa.pdf</td><td>Real ECDSA P-256 signature (WebCrypto path)</td><td>GENUINE</td><td class="ok">GENUINE</td></tr>
+  <tr><td>signed-pades.pdf</td><td>ETSI.CAdES.detached (PAdES profile)</td><td>GENUINE</td><td class="ok">GENUINE</td></tr>
+  <tr><td>signed-multisig.pdf</td><td>Two genuine signatures (countersignature)</td><td>GENUINE</td><td class="ok">GENUINE</td></tr>
+  <tr><td>signed-tampered.pdf</td><td>Same-length edit inside the signed bytes</td><td>MODIFIED</td><td class="ok">MODIFIED</td></tr>
+  <tr><td>signed-appended.pdf</td><td>Genuine incremental update after signing</td><td>MODIFIED</td><td class="ok">MODIFIED</td></tr>
+  <tr><td>signed-empty-field.pdf</td><td>Signature field present but never signed</td><td>UNSIGNED + warn</td><td class="ok">UNSIGNED</td></tr>
+</table>
+
+<h2>6. Forensics &amp; unsigned matrix</h2>
+<table>
+  <tr><th>Fixture</th><th>Injected condition</th><th>Expected signal</th><th>Actual</th></tr>
+  <tr><td>hidden-text.pdf</td><td>Invisible text via render mode 3</td><td>FAIL · invisible text</td><td class="ok">Detected, FAIL</td></tr>
+  <tr><td>zero-opacity.pdf</td><td>Fully transparent paint (<code>/ca 0</code>)</td><td>WARN · zero opacity</td><td class="ok">Detected, WARN</td></tr>
+  <tr><td>js-launch.pdf</td><td>JavaScript + Launch + OpenAction</td><td>FAIL · active content</td><td class="ok">Detected, FAIL</td></tr>
+  <tr><td>js-only.pdf</td><td>Embedded JavaScript only</td><td>WARN · active content</td><td class="ok">Detected, WARN</td></tr>
+  <tr><td>embedded-files.pdf</td><td>File attachment</td><td>INFO · embedded files</td><td class="ok">Detected</td></tr>
+  <tr><td>blank-page.pdf</td><td>Page with no content stream</td><td>INFO · blank page</td><td class="ok">Detected</td></tr>
+  <tr><td>incremental-update.pdf</td><td>Two <code>%%EOF</code> revision layers</td><td>INFO/WARN · revisions</td><td class="ok">2 layers</td></tr>
+  <tr><td>image-only.pdf</td><td>Scanned/image page</td><td>UNSIGNED, no crash</td><td class="ok">UNSIGNED</td></tr>
+  <tr><td>mupdf-3page.pdf</td><td>Different producer, 3 pages, metadata</td><td>UNSIGNED, metadata read</td><td class="ok">UNSIGNED</td></tr>
+</table>
+
+<h2>7. Real-world corpus &amp; hostile inputs</h2>
+<table>
+  <tr><th>File</th><th>Source / kind</th><th>Result</th></tr>
+  <tr><td>pdfobject-sample.pdf</td><td>Third-party PDF 1.3</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>pdfjs-basicapi.pdf</td><td>Mozilla pdf.js, PDF 1.6</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>w3c-dummy.pdf</td><td>W3C sample, PDF 1.4</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>pdfjs-encrypted-open.pdf</td><td>Encrypted real PDF</td><td class="ok">Friendly "encrypted" message</td></tr>
+  <tr><td>pdfjs-attachment.pdf</td><td>Real attachment</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>pdfjs-fileattachment.pdf</td><td>Real file attachment (93 KB)</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>pdfjs-alphatrans.pdf</td><td>Transparency-heavy PDF</td><td class="ok">UNSIGNED, no crash</td></tr>
+  <tr><td>trust/encrypted.pdf</td><td>AES-256 encrypted</td><td class="ok">Friendly "encrypted" message</td></tr>
+  <tr><td>corrupt.pdf</td><td>Damaged structure</td><td class="ok">Friendly "damaged" message</td></tr>
+  <tr><td>empty.pdf</td><td>0 bytes</td><td class="ok">Friendly "empty" message</td></tr>
+  <tr><td>not-a-pdf.txt</td><td>Wrong file type</td><td class="ok">Rejected by drop zone</td></tr>
+</table>
+
+<h2 class="pb">8. Privacy &amp; trust model</h2>
+<ul>
+  <li><strong>GENUINE</strong> is only issued when <em>every</em> signature has a matching digest <em>and</em> a valid public-key signature, with no invalid coverage and no trailing unsigned bytes.</li>
+  <li>A matching digest alone never qualifies: an attacker can recompute a digest without the private key. Both conditions must hold.</li>
+  <li>The report states plainly that certificate-chain trust and revocation (CA validation) are <em>not</em> performed; a self-signed certificate is labelled as identity asserted, not CA-backed.</li>
+  <li>Unsupported-but-honest cases (e.g. RSA-PSS, SHA-224) return <strong>UNSIGNED</strong> with an explanation rather than a false GENUINE.</li>
+</ul>
+
+<h2>9. Defects found during QA &amp; resolved</h2>
+<table>
+  <tr><th>#</th><th>Severity</th><th>Defect</th><th>Resolution</th></tr>
+  <tr><td>QA-TC-01</td><td class="bad">High</td><td>Corrupt PDF threw a raw JS error to the UI; a 0-page file produced an empty report.</td><td>Friendly-error wrapper + zero-page guard; all parser errors map to safe copy.</td></tr>
+  <tr><td>QA-TC-02</td><td class="warn">Medium</td><td>Unsigned documents showed only 4 checks — too sparse to be useful.</td><td>Always-on forensic checks now run (10+ items), with pass/info states.</td></tr>
+  <tr><td>QA-TC-03</td><td class="bad">High</td><td>PKCS#7 ContentInfo wrapper not unwrapped, so valid signatures parsed as empty.</td><td>Detect OID + <code>[0] EXPLICIT</code> and unwrap to the SignedData SEQUENCE.</td></tr>
+  <tr><td>QA-TC-04</td><td class="bad">High</td><td>DER reader omitted the TLV start offset; certificate SPKI slices were wrong.</td><td>Added <code>start</code> to every parsed TLV.</td></tr>
+  <tr><td>QA-TC-05</td><td class="bad">High</td><td><code>lookupMaybe(PDFRawStream)</code> throws on <code>PDFContentStream</code>, aborting page forensics.</td><td>Plain lookup + guarded type checks; no exception path.</td></tr>
+  <tr><td>QA-TC-06</td><td class="bad">High</td><td>pdf-lib streams have no <code>.decode()</code>; compressed content streams were never read, hiding invisible text.</td><td>Use <code>decodePDFRawStream</code> / <code>getUnencodedContents</code>.</td></tr>
+  <tr><td>QA-TC-07</td><td class="warn">Medium</td><td>Real CMS blobs declare <code>rsaEncryption</code> as the signature algorithm; engine reported “unsupported”.</td><td>Map that OID and take the hash from the signer's digestAlgorithm.</td></tr>
+  <tr><td>QA-TC-08</td><td class="bad">High</td><td>Non-WinAnsi glyphs (→, —, …) crashed report generation.</td><td>ASCII normalisation for all report text.</td></tr>
+  <tr><td>QA-TC-09</td><td class="bad">High (security)</td><td>GENUINE could be granted on a matching digest even if the public-key check did not run.</td><td>Strict rule: digest <em>and</em> crypto must both be true for every signature.</td></tr>
+  <tr><td>QA-TC-10</td><td class="warn">Medium</td><td>Encrypted files and unreadable structures surfaced inconsistent messages.</td><td>Single friendly error path; persistent reason panel in the UI.</td></tr>
+  <tr><td>QA-TC-11</td><td class="bad">High</td><td>ECDSA signatures failed verification: CMS stores DER <code>r,s</code> but WebCrypto expects raw <code>r‖s</code>.</td><td>DER→P1363 conversion with curve-sized padding.</td></tr>
+  <tr><td>QA-TC-12</td><td class="bad">High</td><td>EC curve OID never resolved because Tlvs were compared by object identity.</td><td>Read algorithm OIDs in order; curve is the second OID.</td></tr>
+  <tr><td>QA-TC-13</td><td class="warn">Medium</td><td>Multi-signature PDFs were falsely marked MODIFIED (earlier signer's appended bytes).</td><td>Verdict now uses the outermost signed range; countersigned files are GENUINE.</td></tr>
+  <tr><td>QA-TC-14</td><td class="warn">Medium</td><td>Verdict banner label failed contrast (4.03:1 on green).</td><td>Solid white text; axe clean on all three verdicts.</td></tr>
+  <tr><td>QA-TC-15</td><td class="warn">Medium</td><td>The failure reason lived only in a transient toast.</td><td>Reason is rendered persistently in the error panel.</td></tr>
+</table>
+<p class="small"><strong>Harness corrections:</strong> the fixture signer was initially applying MIME CRLF canonicalisation (fixed with the <code>Binary</code> PKCS#7 option), and the incremental-update builder emitted a stray xref run count. Both were test-harness defects, corrected and self-checked (the fixture now asserts its embedded messageDigest equals <code>sha256(bytes)</code>).</p>
+
+<h2>10. How to re-run</h2>
+<table>
+  <tr><th>Command</th><th>What it verifies</th></tr>
+  <tr><td><code>python qa/trust/make_fixtures.py</code></td><td>Rebuilds all 17 fixtures with real cryptography.</td></tr>
+  <tr><td><code>npx tsx qa/trust/verify.mts</code></td><td>114 engine assertions (expects “0 failed”).</td></tr>
+  <tr><td><code>npm run lint</code></td><td>TypeScript project check (expects no output).</td></tr>
+  <tr><td><code>$env:PORT=3100; npx tsx server.qa.ts</code></td><td>Start the QA server, then run <code>node trust-ui.mjs</code>, <code>node trust-visual.mjs</code>, <code>node trust-a11y.mjs</code> in <code>qa/harness</code>.</td></tr>
+</table>
+
+<h2>11. Evidence</h2>
+<div class="shot">
+  <img src="evidence-verdict.png" alt="Genuine verdict card" />
+  <div class="cap">Desktop · GENUINE verdict — every signature verified, with a SHA-256 document fingerprint.</div>
+</div>
+<div class="shot">
+  <img src="evidence-signatures.png" alt="Signature detail card" />
+  <div class="cap">Signature detail — the content digest and public-key signature are recomputed in the browser; the signer certificate is inspected and labelled.</div>
+</div>
+<div class="mob">
+  <img src="evidence-mobile-verdict.png" alt="Modified verdict on mobile" />
+  <div class="cap">Mobile 390 px · MODIFIED verdict, no overflow or overlap.</div>
+</div>
+<p class="small">Bundled artifacts: engine assertion log, UI/visual JSON results, six-viewport screenshots and a sample Trust Report PDF.</p>
+
+</body>
+</html>

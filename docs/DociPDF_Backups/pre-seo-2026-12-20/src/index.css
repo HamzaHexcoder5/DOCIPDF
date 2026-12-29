@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --brand-orchid: #E7B0DE;
+    --brand-eggplant: #400847;
+    --brand-orange: #FF5A0A;
+    /* WCAG AA interactive orange: white labels on it reach 5.09:1 (the old
+       #FF5A0A only reached 3.12:1 — QA A-10). Decorative accents keep
+       --brand-orange, text/buttons use these. */
+    --brand-cta: #C83D00;
+    --brand-cta-hover: #A63200;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] body {
+    text-align: right;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* DociPDF Tool Illustration Animation Engine (GPU-composited + SVG stroke) */
+@keyframes hayMergeLeft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(5px, 0, 0); }
+}
+@keyframes hayMergeRight {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-5px, 0, 0); }
+}
+@keyframes haySplitLeft {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-4px, -1px, 0) rotate(-3deg); }
+}
+@keyframes haySplitRight {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(4px, 1px, 0) rotate(3deg); }
+}
+@keyframes hayExtractUp {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4px, -5px, 0); }
+}
+@keyframes hayDeleteDrop {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  50% { transform: translate3d(0, 4px, 0); opacity: 0.45; }
+}
+@keyframes haySwapA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(13px, -2px, 0); }
+}
+@keyframes haySwapB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-13px, 2px, 0); }
+}
+@keyframes hayDuplicate {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+  50% { transform: translate3d(6px, -4px, 0); opacity: 1; }
+}
+@keyframes hayRotateDoc {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes hayCropTL {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(3px, 3px, 0); }
+}
+@keyframes hayCropBR {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-3px, -3px, 0); }
+}
+@keyframes hayCompressDoc {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.84, 0.88); }
+}
+@keyframes hayCompressTight {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.76, 0.82); }
+}
+@keyframes hayFlowRight {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.85; }
+  50% { transform: translate3d(4px, 0, 0); opacity: 1; }
+}
+@keyframes hayStrokeDraw {
+  0% { stroke-dashoffset: 38; }
+  65%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes hayPenGlide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6px, -3px, 0); }
+}
+@keyframes hayLockClose {
+  0%, 100% { transform: translate3d(0, -3px, 0); }
+  50%, 85% { transform: translate3d(0, 1.5px, 0); }
+}
+@keyframes hayLockOpen {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%, 85% { transform: translate3d(0, -4.5px, 0); }
+}
+@keyframes hayScanLine {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  50% { transform: translate3d(0, 22px, 0); opacity: 1; }
+}
+@keyframes hayPulseBadge {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes haySlideBar {
+  0%, 100% { transform: translate3d(0, -2px, 0); opacity: 0.7; }
+  50% { transform: translate3d(0, 2px, 0); opacity: 1; }
+}
+@keyframes hayWatermark {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes hayDialSweep {
+  0%, 100% { transform: rotate(-28deg); }
+  50% { transform: rotate(26deg); }
+}
+
+.hay-tool-illus [class*="hay-anim-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hay-anim-stroke {
+  stroke-dasharray: 38;
+  stroke-dashoffset: 0;
+}
+
+/* Desktop hover or active workspace triggers crisp tool animation */
+@media (hover: hover) {
+  .group:hover .hay-anim-merge-l,
+  .group:focus-visible .hay-anim-merge-l,
+  .hay-tool-illus[data-active="true"] .hay-anim-merge-l { animation: hayMergeLeft 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-merge-r,
+  .group:focus-visible .hay-anim-merge-r,
+  .hay-tool-illus[data-active="true"] .hay-anim-merge-r { animation: hayMergeRight 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-split-l,
+  .group:focus-visible .hay-anim-split-l,
+  .hay-tool-illus[data-active="true"] .hay-anim-split-l { animation: haySplitLeft 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-split-r,
+  .group:focus-visible .hay-anim-split-r,
+  .hay-tool-illus[data-active="true"] .hay-anim-split-r { animation: haySplitRight 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-extract,
+  .group:focus-visible .hay-anim-extract,
+  .hay-tool-illus[data-active="true"] .hay-anim-extract { animation: hayExtractUp 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-delete,
+  .group:focus-visible .hay-anim-delete,
+  .hay-tool-illus[data-active="true"] .hay-anim-delete { animation: hayDeleteDrop 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-swap-a,
+  .group:focus-visible .hay-anim-swap-a,
+  .hay-tool-illus[data-active="true"] .hay-anim-swap-a { animation: haySwapA 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-swap-b,
+  .group:focus-visible .hay-anim-swap-b,
+  .hay-tool-illus[data-active="true"] .hay-anim-swap-b { animation: haySwapB 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-dup,
+  .group:focus-visible .hay-anim-dup,
+  .hay-tool-illus[data-active="true"] .hay-anim-dup { animation: hayDuplicate 1.5s ease-in-out infinite; }
+  .group:hover .hay-anim-rotate,
+  .group:focus-visible .hay-anim-rotate,
+  .hay-tool-illus[data-active="true"] .hay-anim-rotate { animation: hayRotateDoc 1.7s ease-in-out infinite; }
+  .group:hover .hay-anim-crop-tl,
+  .group:focus-visible .hay-anim-crop-tl,
+  .hay-tool-illus[data-active="true"] .hay-anim-crop-tl { animation: hayCropTL 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-crop-br,
+  .group:focus-visible .hay-anim-crop-br,
+  .hay-tool-illus[data-active="true"] .hay-anim-crop-br { animation: hayCropBR 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-compress,
+  .group:focus-visible .hay-anim-compress,
+  .hay-tool-illus[data-active="true"] .hay-anim-compress { animation: hayCompressDoc 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-compress-tight,
+  .group:focus-visible .hay-anim-compress-tight,
+  .hay-tool-illus[data-active="true"] .hay-anim-compress-tight { animation: hayCompressTight 1.4s ease-in-out infinite; }
+  .group:hover .hay-anim-flow-r,
+  .group:focus-visible .hay-anim-flow-r,
+  .hay-tool-illus[data-active="true"] .hay-anim-flow-r { animation: hayFlowRight 1.3s ease-in-out infinite; }
+  .group:hover .hay-anim-stroke,
+  .group:focus-visible .hay-anim-stroke,
+  .hay-tool-illus[data-active="true"] .hay-anim-stroke { animation: hayStrokeDraw 1.5s ease-out infinite; }
+  .group:hover .hay-anim-pen,
+  .group:focus-visible .hay-anim-pen,
+  .hay-tool-illus[data-active="true"] .hay-anim-pen { animation: hayPenGlide 1.5s ease-in-out infinite; }
+  .group:hover .hay-anim-lock-close,
+  .group:focus-visible .hay-anim-lock-close,
+  .hay-tool-illus[data-active="true"] .hay-anim-lock-close { animation: hayLockClose 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-lock-open,
+  .group:focus-visible .hay-anim-lock-open,
+  .hay-tool-illus[data-active="true"] .hay-anim-lock-open { animation: hayLockOpen 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-scan,
+  .group:focus-visible .hay-anim-scan,
+  .hay-tool-illus[data-active="true"] .hay-anim-scan { animation: hayScanLine 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-pulse-1,
+  .group:focus-visible .hay-anim-pulse-1,
+  .hay-tool-illus[data-active="true"] .hay-anim-pulse-1 { animation: hayPulseBadge 1.5s ease-in-out infinite; }
+  .group:hover .hay-anim-pulse-2,
+  .group:focus-visible .hay-anim-pulse-2,
+  .hay-tool-illus[data-active="true"] .hay-anim-pulse-2 { animation: hayPulseBadge 1.5s ease-in-out 0.25s infinite; }
+  .group:hover .hay-anim-pulse-3,
+  .group:focus-visible .hay-anim-pulse-3,
+  .hay-tool-illus[data-active="true"] .hay-anim-pulse-3 { animation: hayPulseBadge 1.5s ease-in-out 0.5s infinite; }
+  .group:hover .hay-anim-slide-y,
+  .group:focus-visible .hay-anim-slide-y,
+  .hay-tool-illus[data-active="true"] .hay-anim-slide-y { animation: haySlideBar 1.5s ease-in-out infinite; }
+  .group:hover .hay-anim-watermark,
+  .group:focus-visible .hay-anim-watermark,
+  .hay-tool-illus[data-active="true"] .hay-anim-watermark { animation: hayWatermark 1.6s ease-in-out infinite; }
+  .group:hover .hay-anim-dial,
+  .group:focus-visible .hay-anim-dial,
+  .hay-tool-illus[data-active="true"] .hay-anim-dial { animation: hayDialSweep 1.6s ease-in-out infinite; }
+}
+
+/* Mobile / touch: gentle, staggered occasional motion */
+@media (hover: none), (pointer: coarse) {
+  .hay-tool-illus .hay-anim-merge-l { animation: hayMergeLeft 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-merge-r { animation: hayMergeRight 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-split-l { animation: haySplitLeft 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-split-r { animation: haySplitRight 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-extract { animation: hayExtractUp 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-delete { animation: hayDeleteDrop 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-swap-a { animation: haySwapA 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-swap-b { animation: haySwapB 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-dup { animation: hayDuplicate 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-rotate { animation: hayRotateDoc 6.4s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-crop-tl { animation: hayCropTL 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-crop-br { animation: hayCropBR 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-compress { animation: hayCompressDoc 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-compress-tight { animation: hayCompressTight 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-flow-r { animation: hayFlowRight 5.8s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-stroke { animation: hayStrokeDraw 6s ease-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-pen { animation: hayPenGlide 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-lock-close { animation: hayLockClose 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-lock-open { animation: hayLockOpen 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-scan { animation: hayScanLine 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-pulse-1 { animation: hayPulseBadge 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-pulse-2 { animation: hayPulseBadge 6s ease-in-out calc(var(--hay-delay, 0s) + 0.35s) infinite; }
+  .hay-tool-illus .hay-anim-pulse-3 { animation: hayPulseBadge 6s ease-in-out calc(var(--hay-delay, 0s) + 0.7s) infinite; }
+  .hay-tool-illus .hay-anim-slide-y { animation: haySlideBar 6s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-watermark { animation: hayWatermark 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+  .hay-tool-illus .hay-anim-dial { animation: hayDialSweep 6.2s ease-in-out var(--hay-delay, 0s) infinite; }
+}
+
+/* ---------------------------------------------------------------------------
+   Unified loader (route fallback) — skeleton sweep
+   --------------------------------------------------------------------------- */
+@keyframes haySkeletonSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.hay-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgba(64, 8, 71, 0.08) 0%,
+    rgba(64, 8, 71, 0.18) 45%,
+    rgba(64, 8, 71, 0.08) 90%
+  );
+  background-size: 220% 100%;
+  animation: haySkeletonSweep 1.5s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Unified dropdown pop animation + scrollbars (UnifiedSelect)
+   --------------------------------------------------------------------------- */
+@keyframes haySelectPop {
+  from { opacity: 0; transform: translateY(-5px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hay-select-pop {
+  animation: haySelectPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hay-select-pop * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 61, 0, 0.45) transparent;
+}
+
+.hay-select-pop *::-webkit-scrollbar { width: 8px; }
+.hay-select-pop *::-webkit-scrollbar-track { background: transparent; }
+.hay-select-pop *::-webkit-scrollbar-thumb {
+  background: rgba(200, 61, 0, 0.4);
+  border-radius: 999px;
+  border: 2px solid #fff;
+}
+.hay-select-pop *::-webkit-scrollbar-thumb:hover { background: rgba(200, 61, 0, 0.65); }
+
+/* Sticky review form (desktop): capped to the viewport so it can scroll
+   inside. The scrollbar is invisible at rest and only fades in — thin, low
+   contrast — while the card is hovered or focused. The track space is still
+   reserved, so nothing reflows when it appears. */
+.hay-sticky-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.hay-sticky-scroll:hover,
+.hay-sticky-scroll:focus-within {
+  scrollbar-color: rgba(64, 8, 71, 0.28) transparent;
+}
+.hay-sticky-scroll::-webkit-scrollbar { width: 8px; }
+.hay-sticky-scroll::-webkit-scrollbar-track { background: transparent; }
+.hay-sticky-scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.18s ease;
+}
+.hay-sticky-scroll:hover::-webkit-scrollbar-thumb,
+.hay-sticky-scroll:focus-within::-webkit-scrollbar-thumb {
+  background-color: rgba(64, 8, 71, 0.28);
+}
+.hay-sticky-scroll:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(64, 8, 71, 0.45);
+}
+
+/* Invisible horizontal scroller — lets segmented controls (hero mode switcher,
+   filter pills) glide on narrow screens instead of clipping their last chip. */
+.hay-scroll-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+.hay-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Unified form control skin — every text / number / range / date field on the
+   site now shares one visual language with the UnifiedSelect triggers.
+   --------------------------------------------------------------------------- */
+.hay-field {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(64, 8, 71, 0.2);
+  background-color: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #400847;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hay-field::placeholder { color: rgba(93, 75, 97, 0.7); }
+
+.hay-field:hover { border-color: rgba(200, 61, 0, 0.45); }
+
+.hay-field:focus {
+  outline: none;
+  border-color: #C83D00;
+  box-shadow: 0 0 0 3px rgba(200, 61, 0, 0.18);
+}
+
+.hay-field:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Opt-out for fields that must size to their content (inline date pickers) */
+.hay-field.hay-inline { width: auto; }
+
+/* Native range slider matched to the unified control skin */
+input[type='range'].hay-range {
+  width: 100%;
+  min-width: 0;
+  accent-color: #C83D00;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hay-tool-illus [class*="hay-anim-"] {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hay-skeleton { animation: none !important; }
+}

@@ -1,0 +1,347 @@
+[
+ {
+  "test": "route loads",
+  "pass": true,
+  "detail": "PDF Trust Check"
+ },
+ {
+  "test": "trust/signed-valid.pdf -> GENUINE",
+  "pass": true,
+  "detail": {
+   "kind": "GENUINE",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-ecdsa.pdf -> GENUINE",
+  "pass": true,
+  "detail": {
+   "kind": "GENUINE",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-pades.pdf -> GENUINE",
+  "pass": true,
+  "detail": {
+   "kind": "GENUINE",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-multisig.pdf -> GENUINE",
+  "pass": true,
+  "detail": {
+   "kind": "GENUINE",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-tampered.pdf -> MODIFIED",
+  "pass": true,
+  "detail": {
+   "kind": "MODIFIED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-appended.pdf -> MODIFIED",
+  "pass": true,
+  "detail": {
+   "kind": "MODIFIED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/signed-empty-field.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/hidden-text.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/zero-opacity.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/js-launch.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/js-only.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/embedded-files.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/blank-page.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/incremental-update.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/image-only.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/mupdf-3page.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "clean.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "hay-test-1page.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "hay-test-3page.pdf -> UNSIGNED",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "trust/encrypted.pdf -> friendly error",
+  "pass": true,
+  "detail": {
+   "kind": "ERR_ENCRYPTED",
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "corrupt.pdf -> friendly error",
+  "pass": true,
+  "detail": {
+   "kind": "ERR_OTHER",
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "empty.pdf -> friendly error",
+  "pass": true,
+  "detail": {
+   "kind": "ERR_OTHER",
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "not-a-pdf.txt -> friendly error",
+  "pass": true,
+  "detail": {
+   "kind": "ERR_TYPE",
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "real/pdfjs-alphatrans.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/pdfjs-attachment.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/pdfjs-basicapi.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/pdfjs-encrypted-open.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "ERR_ENCRYPTED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/pdfjs-fileattachment.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/pdfobject-sample.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "real/w3c-dummy.pdf -> no crash",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED",
+   "overflow": 0
+  }
+ },
+ {
+  "test": "hidden text check shown in UI",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED"
+  }
+ },
+ {
+  "test": "hidden text marked FAIL",
+  "pass": true,
+  "detail": {}
+ },
+ {
+  "test": "active content FAIL shown",
+  "pass": true,
+  "detail": {
+   "kind": "UNSIGNED"
+  }
+ },
+ {
+  "test": "signer shown",
+  "pass": true,
+  "detail": {}
+ },
+ {
+  "test": "digest matches shown",
+  "pass": true,
+  "detail": {}
+ },
+ {
+  "test": "crypto valid shown",
+  "pass": true,
+  "detail": {}
+ },
+ {
+  "test": "fingerprint shown",
+  "pass": true,
+  "detail": {}
+ },
+ {
+  "test": "mobile tampered -> MODIFIED",
+  "pass": true,
+  "detail": {
+   "kind": "MODIFIED",
+   "overflow": 0,
+   "pageErrors": []
+  }
+ },
+ {
+  "test": "report download is a valid PDF",
+  "pass": true,
+  "detail": {
+   "name": "trust-check_signed-valid.pdf",
+   "bytes": 4847
+  }
+ },
+ {
+  "test": "footer link present",
+  "pass": true,
+  "detail": 1
+ },
+ {
+  "test": "home exclusive card present",
+  "pass": true,
+  "detail": 2
+ },
+ {
+  "test": "exclusive dropdown navigates to Trust Check",
+  "pass": true,
+  "detail": "PDF Trust Check"
+ },
+ {
+  "test": "mobile drawer link present",
+  "pass": true,
+  "detail": 1
+ },
+ {
+  "test": "mobile drawer navigates",
+  "pass": true,
+  "detail": "PDF Trust Check"
+ }
+]

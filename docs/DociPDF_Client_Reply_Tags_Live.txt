@@ -1,0 +1,35 @@
+Subject: DociPDF — Google Analytics (GA4) & Search Console tags are LIVE ✅
+
+Hi Shreya,
+
+Both tags are now live on https://docipdf.com and the deployment completed successfully.
+
+1) Google Analytics 4 — G-GQX9V9CEH4
+   • Added immediately after the opening <head> tag on every page, exactly once.
+   • Deployed: 20 Dec 2026, 15:03 (deployment completed in 57s).
+
+2) Google Search Console verification
+   • Meta tag added inside <head> and permanent:
+     <meta name="google-site-verification" content="kQxXbeeKfHNfvLF06cpTFyNNAZiKfCW7rCYT2WsT-Hs" />
+   • You can now complete "Verify domain ownership" in Search Console.
+
+Confirmed live right now:
+   • https://docipdf.com/sitemap.xml  — LIVE, 200 OK (lists all 19 public pages)
+   • https://docipdf.com/robots.txt   — LIVE, 200 OK
+       User-agent: *
+       Allow: /
+       Sitemap: https://docipdf.com/sitemap.xml
+   • HTTPS — valid certificate, HTTP automatically redirects to HTTPS (301)
+   • https://www.docipdf.com — also LIVE (200 OK)
+
+One technical note: I also updated the site's security policy (CSP) so that Google Analytics (googletagmanager.com / google-analytics.com) is explicitly allowed. Without this the GA script would have been blocked — data would not have appeared in your dashboard.
+
+Please go ahead and verify Search Console. Wait 24–48 hours for Analytics to show data (Realtime view shows hits within a minute or two).
+
+Still pending from your side (nothing blocking the tags, just a reminder):
+   1. Razorpay live keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) — until added, only manual/UPI settlement is active, no card or UPI auto-checkout.
+   2. SMTP details (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM) — until added, order/contact emails are not being sent.
+   3. Publish firestore.rules in Firebase Console (copy is ready and shared with you).
+
+Best regards,
+Hamza

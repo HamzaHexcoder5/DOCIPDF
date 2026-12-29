@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DociPDF — Go-Live Checklist (docipdf.com)</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2c1f2e; font-size: 11pt; line-height: 1.45; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #400847; margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.12; }
+  h2 { font-size: 15pt; line-height: 1.2; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #E7B0DE; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; line-height: 1.25; margin: 10px 0 3px; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  strong { color: #400847; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.6pt; color: #400847; background: #FAF8FB; border: 1px solid #e7dbe8; border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .codeblock { font-family: Consolas, "Courier New", monospace; font-size: 9pt; color: #400847; background: #FAF8FB; border: 1px solid #e7dbe8; border-radius: 5px; padding: 4px 8px; margin: 4px 0 5px; white-space: nowrap; overflow: hidden; }
+  .cover { background: #400847; color: #fff; border-radius: 14px; padding: 20px 24px; margin: 0 0 10px; }
+  .cover .eyebrow { color: #E7B0DE; font-size: 9.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; margin: 0; }
+  .cover h1 { color: #fff; margin: 5px 0 0; }
+  .cover .sub { color: #f2dced; margin: 7px 0 0; font-size: 11pt; }
+  .badges { margin-top: 12px; }
+  .badge { display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 9.5pt; font-weight: 700; background: #fff; color: #400847; margin-right: 6px; }
+  .badge.orange { background: #FF5A0A; color: #fff; }
+  .restrict { background: #fff3ee; border: 2px solid #C83D00; border-radius: 12px; padding: 12px 18px 12px; margin: 10px 0 12px; page-break-inside: avoid; }
+  .restrict .rlabel { display: inline-block; background: #C83D00; color: #fff; font-weight: 700; font-size: 9.5pt; letter-spacing: .08em; border-radius: 999px; padding: 3px 12px; margin-bottom: 6px; }
+  .restrict p { margin: 4px 0; font-size: 11.5pt; }
+  .restrict strong { color: #C83D00; }
+  .big { background: #FAF8FB; border: 2px solid #E7B0DE; border-radius: 12px; padding: 10px 18px; margin: 8px 0 10px; }
+  .big .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed #e2d3e5; }
+  .big .row:last-child { border-bottom: 0; }
+  .big .k { color: #5D4B61; }
+  .big .v { font-weight: 700; color: #400847; text-align: right; }
+  .ok { color: #0F7A4C; font-weight: 700; }
+  .no { color: #C83D00; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+  th { background: #400847; color: #fff; text-align: left; padding: 6px 9px; font-weight: 600; font-size: 10.5pt; }
+  td { padding: 6px 9px; border-bottom: 1px solid #e7dbe8; vertical-align: top; font-size: 10.5pt; }
+  tr:nth-child(even) td { background: #FAF8FB; }
+  tr { page-break-inside: avoid; }
+  .num { font-weight: 700; color: #FF5A0A; font-size: 12pt; width: 22px; }
+  .steps { counter-reset: s; list-style: none; margin: 6px 0 0; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding: 6px 0 6px 38px; border-bottom: 1px solid #eee3ef; page-break-inside: avoid; }
+  .steps > li:last-child { border-bottom: 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 5px; width: 25px; height: 25px; border-radius: 50%; background: #FF5A0A; color: #fff; font-weight: 700; text-align: center; line-height: 25px; font-size: 11pt; }
+  .steps b { color: #400847; }
+  .caution { border-left: 4px solid #FF5A0A; background: #fff6f1; padding: 8px 14px; border-radius: 5px; margin: 8px 0; page-break-inside: avoid; }
+  .caution strong { color: #C83D00; }
+  .answer { border-left: 4px solid #0F7A4C; background: #f3fbf6; padding: 8px 14px; border-radius: 5px; margin: 8px 0; page-break-inside: avoid; }
+  .msg { background: #FAF8FB; border: 1px dashed #b98fc2; border-radius: 10px; padding: 10px 16px; margin: 8px 0; page-break-inside: avoid; }
+  .msg ol { margin: 4px 0 4px 18px; }
+  .foot-note { margin-top: 12px; border-top: 1px solid #E7B0DE; padding-top: 5px; font-size: 9pt; color: #5D4B61; display: flex; justify-content: space-between; gap: 10px; }
+  .pb { page-break-before: always; }
+  .small { font-size: 9.8pt; color: #5D4B61; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="eyebrow">DociPDF · Go-Live Checklist</p>
+  <h1>What we need from you to launch docipdf.com</h1>
+  <p class="sub">Your website is built, deployed and running live. Four quick items below finish the launch.</p>
+  <div class="badges">
+    <span class="badge orange">Site deployed &amp; live</span>
+    <span class="badge">4 items needed</span>
+    <span class="badge">Reply on this email thread</span>
+  </div>
+</div>
+
+<div class="restrict">
+  <span class="rlabel">VERY IMPORTANT — READ FIRST</span>
+  <p><strong>Please reply on this same email thread only.</strong> Send everything listed in this document as a <strong>reply to the email this PDF is attached to</strong>.</p>
+  <p><strong>Do not send these details through the freelancer platform.</strong> They include private information (domain registration, account access, API key) and must stay in this email thread.</p>
+</div>
+
+<h2>1. Where things stand</h2>
+<div class="big">
+  <div class="row"><span class="k">Website (production)</span><span class="v ok">Deployed &amp; live</span></div>
+  <div class="row"><span class="k">Temporary live link</span><span class="v">curly-hotpink-hedgehog-00.hostingersite.com</span></div>
+  <div class="row"><span class="k">Pricing, payments, credits &amp; security</span><span class="v ok">Live &amp; verified</span></div>
+  <div class="row"><span class="k">Custom domain <strong>docipdf.com</strong></span><span class="v no">Not registered yet — needs Item 1</span></div>
+</div>
+
+<h2>2. What we need from you — 4 items</h2>
+<table>
+  <tr><th>#</th><th>Item</th><th>What to send / do</th></tr>
+  <tr>
+    <td class="num">1</td>
+    <td><strong>Domain details</strong><br/>for docipdf.com<br/><span class="small">Free with your Hostinger Premium plan — no payment</span></td>
+    <td>Send these 5 details:<br/><strong>Phone number · City · Full address · State · PIN code</strong><br/><span class="small">Already filled: Shreya Ravikumar · shreyaravikumar29@gmail.com · +91 · India</span></td>
+  </tr>
+  <tr>
+    <td class="num">2</td>
+    <td><strong>Firebase &amp; Google access</strong><br/>for Google Sign-In and Google Drive</td>
+    <td>Follow the 3 steps in Section 3 below — takes about 5 minutes.</td>
+  </tr>
+  <tr>
+    <td class="num">3</td>
+    <td><strong>Gemini API key</strong><br/>for the AI features</td>
+    <td>Get it free at <code>aistudio.google.com/apikey</code> and paste the key in your reply. See Section 4.</td>
+  </tr>
+  <tr>
+    <td class="num">4</td>
+    <td><strong>Optional extras</strong><br/>only if you want them on day one</td>
+    <td>• <strong>SMTP email settings</strong> (host, port, username, password, from-address) — for notifications &amp; contact form<br/>• <strong>Razorpay or Stripe keys</strong> — for automatic online payments (currently manual confirmation)</td>
+  </tr>
+</table>
+
+<div class="foot-note">
+  <span>DociPDF · Go-Live Checklist · docipdf.com</span>
+  <span>Prepared 17 December 2026 · Page 1 of 2</span>
+</div>
+
+<h2 class="pb">3. Firebase &amp; Google — 3 short steps</h2>
+<p>Sign in at <code>console.firebase.google.com</code> with the Google account that has access to project <code>gen-lang-client-0073332276</code>.</p>
+<ol class="steps">
+  <li><b>Authorized domains (Firebase).</b> Firebase Console → <b>Authentication</b> → <b>Settings</b> → <b>Authorized domains</b> → <b>Add domain</b> and add both:
+    <br/><code>docipdf.com</code> &nbsp; <code>curly-hotpink-hedgehog-00.hostingersite.com</code></li>
+  <li><b>OAuth origins (Google Cloud).</b> Go to <code>console.cloud.google.com</code> → <b>APIs &amp; Services</b> → <b>Credentials</b> → open the OAuth 2.0 Client ID:
+    <div class="codeblock">582662121480-o1o3dd5bnl4lfuh6grqhtp2skikp0bmq.apps.googleusercontent.com</div>
+    <b>Authorized JavaScript origins</b> → add:
+    <br/><code>https://docipdf.com</code> &nbsp; <code>https://curly-hotpink-hedgehog-00.hostingersite.com</code>
+    <br/>Under <b>Authorized redirect URIs</b>, confirm this is listed: <code>https://gen-lang-client-0073332276.firebaseapp.com/__/auth/handler</code></li>
+  <li><b>Firestore security rules.</b> Firebase Console → <b>Firestore Database</b> → <b>Rules</b> → replace the rules with the updated <code>firestore.rules</code> file (we will send it on this email thread) → click <b>Publish</b>.
+    <br/><span class="small">This is required so the new credits, page packs and Exclusive tools work correctly in production.</span></li>
+</ol>
+<div class="answer">
+  <strong>Prefer us to do it?</strong> If you give us access to the Firebase / Google account on this email thread, we will complete steps 1–3 for you.
+</div>
+
+<h2>4. Gemini API key — 3 clicks</h2>
+<ol class="steps">
+  <li>Open <code>aistudio.google.com/apikey</code> and sign in with <b>shreyaravikumar29@gmail.com</b>.</li>
+  <li>Click <b>Create API key</b> → <b>Copy</b> the key.</li>
+  <li>Paste the key in your reply on this email thread.</li>
+</ol>
+<div class="caution">
+  <strong>This key switches on:</strong> Privacy Radar, Document Rescue AI cleanup, OCR, and Document DNA.
+</div>
+
+<h2>5. Your reply — just copy this</h2>
+<div class="msg">
+  <p>Reply to this email with:</p>
+  <ol>
+    <li><strong>Domain details:</strong> phone, city, full address, state, PIN code</li>
+    <li><strong>Firebase:</strong> "Done" (steps 1–3) — or "I'll give access"</li>
+    <li><strong>Gemini API key:</strong> paste the key</li>
+    <li><strong>Optional:</strong> SMTP settings / Razorpay or Stripe keys (if you want them now)</li>
+  </ol>
+</div>
+<p class="small">As soon as these arrive, we register <strong>docipdf.com</strong>, connect it to the live site, switch on Google Sign-In, Google Drive and the AI features — and the website is fully live on your domain.</p>
+
+<div class="foot-note">
+  <span>DociPDF · Go-Live Checklist · docipdf.com</span>
+  <span>Prepared 17 December 2026 · Page 2 of 2</span>
+</div>
+
+</body>
+</html>
